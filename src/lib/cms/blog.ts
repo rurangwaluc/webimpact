@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "@/lib/supabase/admin";
+import { supabaseAdmin, isLocalCmsPreview } from "@/lib/supabase/admin";
 
 export type BlogStatus = "draft" | "published";
 
@@ -90,6 +90,8 @@ function normalizePost(post: BlogPost): BlogPost {
 }
 
 export async function getPublishedBlogPosts() {
+  if (isLocalCmsPreview()) return [];
+
   const { data, error } = await supabaseAdmin
     .from("blog_posts")
     .select(BLOG_SELECT)
@@ -105,6 +107,8 @@ export async function getPublishedBlogPosts() {
 }
 
 export async function getFeaturedBlogPosts(limit = 4) {
+  if (isLocalCmsPreview()) return [];
+
   const { data, error } = await supabaseAdmin
     .from("blog_posts")
     .select(BLOG_SELECT)
@@ -153,6 +157,8 @@ export async function getBlogPostForAdmin(id: string) {
 }
 
 export async function getPublishedBlogPostBySlug(slug: string) {
+  if (isLocalCmsPreview()) return null;
+
   const { data, error } = await supabaseAdmin
     .from("blog_posts")
     .select(BLOG_SELECT)
@@ -168,6 +174,8 @@ export async function getPublishedBlogPostBySlug(slug: string) {
 }
 
 export async function getApprovedBlogPostComments(blogPostId: string) {
+  if (isLocalCmsPreview()) return [];
+
   const { data, error } = await supabaseAdmin
     .from("blog_post_comments")
     .select("id, blog_post_id, name, email, comment, status, created_at")
@@ -351,6 +359,8 @@ export async function getRelatedBlogPosts({
   category: string;
   limit?: number;
 }) {
+  if (isLocalCmsPreview()) return [];
+
   const { data, error } = await supabaseAdmin
     .from("blog_posts")
     .select(BLOG_SELECT)

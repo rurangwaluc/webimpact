@@ -56,10 +56,10 @@ export function BlogEngagementPanel({
   return (
     <section className="grid gap-6">
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-[2rem] border border-black/10 bg-white p-5 shadow-xl shadow-black/[0.04] dark:border-white/10 dark:bg-[#111111] sm:p-6">
+        <div className="rounded-lg border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#22252b] sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#fd5b38]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff6b00]">
                 Reader feedback
               </p>
 
@@ -78,7 +78,7 @@ export function BlogEngagementPanel({
 
               <button
                 type="submit"
-                className="group grid h-12 w-12 place-items-center rounded-2xl border border-black/10 bg-black/[0.03] text-black transition hover:border-[#fd5b38] hover:bg-[#fd5b38] hover:text-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
+                className="group grid h-12 w-12 place-items-center rounded-lg border border-black/10 bg-black/[0.03] text-black transition hover:border-[#ff6b00] hover:bg-[#ff6b00] hover:text-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
                 aria-label="Like this article"
               >
                 <Heart className="h-5 w-5 transition group-hover:fill-white" />
@@ -96,7 +96,7 @@ export function BlogEngagementPanel({
                   key={rating}
                   type="submit"
                   onClick={() => setSelectedRating(rating)}
-                  className="rounded-2xl p-2 transition hover:bg-[#fd5b38]/10"
+                  className="rounded-lg p-2 transition hover:bg-[#ff6b00]/10"
                   aria-label={`Rate ${rating} stars`}
                 >
                   <Star
@@ -111,7 +111,7 @@ export function BlogEngagementPanel({
             </div>
           </form>
 
-          <div className="mt-6 grid grid-cols-3 overflow-hidden rounded-[1.5rem] border border-black/10 dark:border-white/10">
+          <div className="mt-6 grid grid-cols-3 overflow-hidden rounded-lg border border-black/10 dark:border-white/10">
             <Metric label="Likes" value={likeCount} />
             <Metric label="Ratings" value={ratingCount} withBorder />
             <Metric
@@ -121,9 +121,9 @@ export function BlogEngagementPanel({
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-black/10 bg-white p-5 shadow-xl shadow-black/[0.04] dark:border-white/10 dark:bg-[#111111] sm:p-6">
+        <div className="rounded-lg border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#22252b] sm:p-6">
           <div className="flex items-center gap-3">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#fd5b38] text-white">
+            <div className="grid h-12 w-12 place-items-center rounded-lg bg-[#ff6b00] text-white">
               <MessageCircle className="h-5 w-5" />
             </div>
 
@@ -142,14 +142,14 @@ export function BlogEngagementPanel({
               name="name"
               required
               placeholder="Your name"
-              className="rounded-2xl border border-black/10 bg-black/[0.025] px-4 py-3 text-sm font-bold text-black outline-none transition placeholder:text-black/35 focus:border-[#fd5b38]/55 focus:bg-white focus:shadow-[0_0_0_4px_rgb(253_91_56_/_0.12)] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]"
+              className="rounded-lg border border-black/10 bg-black/[0.025] px-4 py-3 text-sm font-bold text-black outline-none transition placeholder:text-black/35 focus:border-[#ff6b00]/55 focus:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]"
             />
 
             <input
               name="email"
               type="email"
               placeholder="Email address optional"
-              className="rounded-2xl border border-black/10 bg-black/[0.025] px-4 py-3 text-sm font-bold text-black outline-none transition placeholder:text-black/35 focus:border-[#fd5b38]/55 focus:bg-white focus:shadow-[0_0_0_4px_rgb(253_91_56_/_0.12)] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]"
+              className="rounded-lg border border-black/10 bg-black/[0.025] px-4 py-3 text-sm font-bold text-black outline-none transition placeholder:text-black/35 focus:border-[#ff6b00]/55 focus:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]"
             />
 
             <textarea
@@ -157,7 +157,7 @@ export function BlogEngagementPanel({
               required
               rows={5}
               placeholder="What did you find useful?"
-              className="resize-none rounded-[1.5rem] border border-black/10 bg-black/[0.025] px-4 py-3 text-sm font-bold leading-6 text-black outline-none transition placeholder:text-black/35 focus:border-[#fd5b38]/55 focus:bg-white focus:shadow-[0_0_0_4px_rgb(253_91_56_/_0.12)] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]"
+              className="resize-none rounded-lg border border-black/10 bg-black/[0.025] px-4 py-3 text-sm font-bold leading-6 text-black outline-none transition placeholder:text-black/35 focus:border-[#ff6b00]/55 focus:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]"
             />
 
             <SubmitButton
@@ -169,10 +169,10 @@ export function BlogEngagementPanel({
         </div>
       </div>
 
-      <div className="rounded-[2rem] border border-black/10 bg-white p-5 shadow-xl shadow-black/[0.04] dark:border-white/10 dark:bg-[#111111] sm:p-6">
+      <div className="rounded-lg border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#22252b] sm:p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-[#fd5b38]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff6b00]">
               Approved comments
             </p>
 
@@ -186,7 +186,7 @@ export function BlogEngagementPanel({
             </p>
           </div>
 
-          <span className="w-fit rounded-full border border-black/10 bg-black/[0.025] px-4 py-2 text-xs font-black uppercase tracking-[0.12em] text-black/55 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/55">
+          <span className="w-fit rounded-full border border-black/10 bg-black/[0.025] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-black/55 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/55">
             {comments.length} total
           </span>
         </div>
@@ -196,15 +196,15 @@ export function BlogEngagementPanel({
             commentsToShow.map((comment) => (
               <article
                 key={comment.id}
-                className="rounded-[1.75rem] border border-black/10 bg-black/[0.025] p-5 transition hover:border-[#fd5b38]/30 hover:bg-[#fd5b38]/5 dark:border-white/10 dark:bg-white/[0.04]"
+                className="rounded-lg border border-black/10 bg-black/[0.025] p-5 transition hover:border-[#ff6b00]/30 hover:bg-[#ff6b00]/5 dark:border-white/10 dark:bg-white/[0.04]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#fd5b38]/15 text-sm font-black uppercase text-[#fd5b38]">
+                    <div className="grid h-10 w-10 place-items-center rounded-lg bg-[#ff6b00]/15 text-sm font-bold uppercase text-[#ff6b00]">
                       {comment.name.slice(0, 1)}
                     </div>
 
-                    <p className="mt-3 text-sm font-black text-black dark:text-white">
+                    <p className="mt-3 text-sm font-bold text-black dark:text-white">
                       {comment.name}
                     </p>
                   </div>
@@ -224,7 +224,7 @@ export function BlogEngagementPanel({
               </article>
             ))
           ) : (
-            <div className="rounded-[1.5rem] border border-dashed border-black/10 bg-black/[0.025] p-5 text-sm font-semibold leading-6 text-black/50 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/50 md:col-span-2">
+            <div className="rounded-lg border border-dashed border-black/10 bg-black/[0.025] p-5 text-sm font-semibold leading-6 text-black/50 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/50 md:col-span-2">
               No approved comments yet. Be the first to start the conversation.
             </div>
           )}
@@ -237,7 +237,7 @@ export function BlogEngagementPanel({
               onClick={() =>
                 setVisibleComments((current) => current + COMMENTS_STEP)
               }
-              className="inline-flex items-center justify-center rounded-full border border-black/10 bg-black/[0.025] px-6 py-3 text-sm font-black text-black transition hover:border-[#fd5b38] hover:text-[#fd5b38] dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
+              className="inline-flex items-center justify-center rounded-full border border-black/10 bg-black/[0.025] px-6 py-3 text-sm font-bold text-black transition hover:border-[#ff6b00] hover:text-[#ff6b00] dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
             >
               Load more comments
             </button>
@@ -268,7 +268,7 @@ function Metric({
       <p className="text-2xl font-semibold tracking-[-0.05em] text-black dark:text-white">
         {value}
       </p>
-      <p className="mt-1 text-[11px] font-black uppercase tracking-[0.12em] text-black/45 dark:text-white/45">
+      <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-black/45 dark:text-white/45">
         {label}
       </p>
     </div>

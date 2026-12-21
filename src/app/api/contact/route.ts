@@ -5,6 +5,7 @@ type ContactPayload = {
   name?: string;
   email?: string;
   phone?: string;
+  company?: string;
   service?: string;
   message?: string;
   budget?: string;
@@ -30,20 +31,21 @@ export async function POST(request: Request) {
 
     const name = clean(body.name);
     const email = clean(body.email);
-    const phone = clean(body.phone);
+    const phone = clean(body.phone) || "Not provided";
+    const company = clean(body.company);
     const service = clean(body.service);
     const message = clean(body.message);
     const budget = clean(body.budget) || "Not sure yet";
-    const timeline = clean(body.timeline);
+    const timeline = clean(body.timeline) || "Not specified";
 
-    if (!name || !email || !phone || !service || !message || !timeline) {
+    if (!name || !email || !company || !service || !message) {
       return NextResponse.json(
         { message: "Please fill in all required fields." },
         { status: 400 },
       );
     }
 
-    if (!email.includes("@")) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
         { message: "Please enter a valid email address." },
         { status: 400 },
@@ -54,6 +56,20 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { message: "Please describe the problem with a little more detail." },
         { status: 400 },
+      );
+    }
+
+
+    if (
+      name.length > 120 ||
+      email.length > 254 ||
+      company.length > 160 ||
+      service.length > 120 ||
+      message.length > 5000
+    ) {
+      return NextResponse.json(
+        { message: "Please shorten the information provided." },
+        { status: 400 }
       );
     }
 
@@ -70,6 +86,7 @@ export async function POST(request: Request) {
       );
     }
 
+    const safeCompany = escapeHtml(company);
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
     const safePhone = escapeHtml(phone);
@@ -91,6 +108,7 @@ export async function POST(request: Request) {
 
           <p><strong>Name:</strong> ${safeName}</p>
           <p><strong>Email:</strong> ${safeEmail}</p>
+          <p><strong>Company:</strong> ${safeCompany}</p>
           <p><strong>Phone / WhatsApp:</strong> ${safePhone}</p>
           <p><strong>Service:</strong> ${safeService}</p>
           <p><strong>Budget:</strong> ${safeBudget}</p>
@@ -107,6 +125,7 @@ New WebImpact Lab project request
 
 Name: ${name}
 Email: ${email}
+Company: ${company}
 Phone / WhatsApp: ${phone}
 Service: ${service}
 Budget: ${budget}

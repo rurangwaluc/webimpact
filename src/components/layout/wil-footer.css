@@ -1,0 +1,94 @@
+.wil-footer {
+  background: #15171b;
+  color: #fff;
+  border-top: 1px solid #343842;
+}
+
+.wil-footer-container {
+  width: min(calc(100% - 120px), 1320px);
+  margin: auto;
+}
+
+.wil-footer-main {
+  padding-block: 44px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr .8fr 1fr;
+  gap: 36px;
+}
+
+.wil-footer-brand img {
+  max-width: 220px;
+  height: auto;
+}
+
+.wil-footer h2 {
+  font-size: .95rem;
+  font-weight: 750;
+  margin-bottom: 15px;
+}
+
+.wil-footer p,
+.wil-footer-main a:not(.wil-footer-brand a) {
+  color: #bec3cc;
+  font-size: .875rem;
+  line-height: 1.7;
+}
+
+.wil-footer-brand p {
+  max-width: 240px;
+  margin: 14px 0 0;
+}
+
+.wil-footer-main > div:not(:first-child) > a {
+  display: block;
+  margin-block: 9px;
+  text-decoration: none;
+}
+
+.wil-footer a:hover {
+  color: #ff6b00 !important;
+}
+
+.wil-footer-contact {
+  color: #ff8533 !important;
+  font-weight: 700;
+}
+
+.wil-footer-bottom {
+  padding-block: 20px;
+  border-top: 1px solid #343842;
+  color: #a4aab4;
+  font-size: .8rem;
+}
+
+@media (max-width: 850px) {
+  .wil-footer-container {
+    width: calc(100% - 36px);
+  }
+
+  .wil-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .wil-footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+    footer img[src*="/brand/logo-"] {
+        display: block;
+        width: min(210px, 100%) !important;
+        height: auto !important;
+        max-height: none !important;
+        object-fit: contain;
+        object-position: left center;
+        flex-shrink: 0;
+        margin-bottom: 16px;
+    }
+
+    footer p {
+        overflow-wrap: anywhere;
+    }
+}

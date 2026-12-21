@@ -42,5 +42,13 @@
     "supabase": "^2.95.6",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "supabase",
+      "unrs-resolver"
+    ],
+    "ignoredBuiltDependencies": []
   }
 }

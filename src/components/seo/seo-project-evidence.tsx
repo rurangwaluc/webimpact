@@ -52,7 +52,7 @@ export async function SeoProjectEvidence({ seoSlug }: { seoSlug: string }) {
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#fd5b38]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#ff6b00]">
               Selected work
             </p>
             <h2 className="mt-3 max-w-2xl text-[clamp(1.85rem,4vw,3rem)] font-bold leading-tight tracking-[-0.05em]">
@@ -61,7 +61,7 @@ export async function SeoProjectEvidence({ seoSlug }: { seoSlug: string }) {
           </div>
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#fd5b38]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#ff6b00]"
           >
             Explore all projects
             <ArrowUpRight className="h-4 w-4" />
@@ -72,9 +72,9 @@ export async function SeoProjectEvidence({ seoSlug }: { seoSlug: string }) {
           {projects.map((project) => (
             <article
               key={project.id}
-              className="flex min-w-0 flex-col border border-black/10 bg-white p-6 dark:border-white/10 dark:bg-[#111111]"
+              className="flex min-w-0 flex-col border border-black/10 bg-white p-6 dark:border-white/10 dark:bg-[#22252b]"
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#fd5b38]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#ff6b00]">
                 {project.project_type}
               </p>
               <h3 className="mt-4 text-xl font-bold leading-snug tracking-tight">
@@ -85,7 +85,7 @@ export async function SeoProjectEvidence({ seoSlug }: { seoSlug: string }) {
               </p>
               <Link
                 href={`/work/${project.slug}`}
-                className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-[#fd5b38]"
+                className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-[#ff6b00]"
               >
                 View project
                 <ArrowUpRight className="h-4 w-4" />

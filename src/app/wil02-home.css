@@ -1,0 +1,707 @@
+.wil-home {
+    --wil-orange: #ff6b00;
+    --wil-carbon: #15171b;
+    --wil-ink: #15171b;
+    --wil-paper: #ffffff;
+    --wil-soft: #f4f5f7;
+    --wil-hero: #eef0f3;
+    --wil-muted: #4b5563;
+    --wil-border: #e0e3e8;
+
+    background: var(--wil-paper);
+    color: var(--wil-ink);
+    font-family: var(--font-mulish, Arial), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-width: 0;
+}
+
+.dark .wil-home {
+    --wil-ink: #f8f9fa;
+    --wil-paper: #15171b;
+    --wil-soft: #22252b;
+    --wil-hero: #202329;
+    --wil-muted: #bdc3cc;
+    --wil-border: #363b43;
+}
+
+.wil-container {
+    width: min(calc(100% - 12%), 1320px);
+    margin-inline: auto;
+    min-width: 0;
+}
+
+.wil-home h1,
+.wil-home h2,
+.wil-home h3 {
+    margin: 0;
+    font-family: var(--font-manrope, Arial), sans-serif;
+    font-weight: 800;
+    letter-spacing: -.045em;
+}
+
+.wil-home h2 {
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.12;
+}
+
+.wil-home a,
+.wil-home button {
+    font-family: inherit;
+}
+
+.wil-home a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.wil-home a:focus-visible,
+.wil-home button:focus-visible {
+    outline: 2px solid var(--wil-orange);
+    outline-offset: 5px;
+}
+
+.wil-hero {
+    background: var(--wil-hero);
+}
+
+.wil-hero-layout {
+    display: grid;
+    grid-template-columns: 1.04fr .96fr;
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding-block: clamp(28px, 3vw, 48px);
+}
+
+.wil-home h1 {
+    font-size: clamp(46px, 4.95vw, 80px);
+    line-height: .99;
+    letter-spacing: -.055em;
+}
+
+.wil-home h1 span {
+    color: #d94f00;
+}
+
+.dark .wil-home h1 span {
+    color: var(--wil-orange);
+}
+
+.wil-hero-copy > p {
+    max-width: 540px;
+    font-size: clamp(15px, 1.15vw, 17px);
+    line-height: 1.55;
+    margin: 16px 0 24px;
+}
+
+.wil-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.wil-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: background .18s ease, border-color .18s ease;
+}
+
+.wil-home .wil-primary {
+    background: var(--wil-orange);
+    color: #15171b;
+}
+
+.wil-home .wil-primary:hover {
+    background: #ff8733;
+}
+
+.wil-home .wil-secondary {
+    background: transparent;
+    color: var(--wil-ink);
+    border-color: var(--wil-ink);
+}
+
+.wil-home .wil-secondary:hover {
+    background: var(--wil-paper);
+}
+
+.wil-button span {
+    font-size: 21px;
+    line-height: 1;
+    font-weight: 400;
+}
+
+/* Custom brand artwork */
+
+.wil-art {
+    position: relative;
+    width: min(100%, 500px);
+    aspect-ratio: 1.3;
+    margin-inline: auto;
+    isolation: isolate;
+}
+
+.wil-shape {
+    position: absolute;
+    transform: skewX(-14deg);
+}
+
+.wil-shape-one {
+    left: 6%;
+    bottom: 3%;
+    width: 30%;
+    height: 46%;
+    background: var(--wil-orange);
+}
+
+.wil-shape-two {
+    left: 34%;
+    bottom: 18%;
+    width: 28%;
+    height: 48%;
+    background: linear-gradient(
+        180deg,
+        #e64f00 0%,
+        #e64f00 35%,
+        #bd3500 35%,
+        #bd3500 100%
+    );
+}
+
+.wil-shape-three {
+    left: 60%;
+    bottom: 4%;
+    width: 30%;
+    height: 62%;
+    background: var(--wil-carbon);
+    clip-path: polygon(
+        27% 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 70%,
+        27% 70%
+    );
+}
+
+.dark .wil-shape-three {
+    background: #f8f9fa;
+}
+
+.wil-pixel {
+    position: absolute;
+    aspect-ratio: 1;
+    background: var(--wil-orange);
+}
+
+.wil-pixel-one {
+    width: 13%;
+    left: 63%;
+    bottom: 66%;
+}
+
+.wil-pixel-two {
+    width: 8%;
+    left: 79%;
+    bottom: 82%;
+}
+
+.wil-pixel-three {
+    width: 6%;
+    left: 89%;
+    bottom: 94%;
+}
+
+/* Business solutions */
+
+.wil-solutions {
+    padding-block: 26px 30px;
+}
+
+.wil-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.wil-home .wil-text-link {
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--wil-orange);
+}
+
+.wil-solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.wil-solution-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 22px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--wil-soft);
+    transition: border-color .18s ease;
+}
+
+.wil-solution-card:hover {
+    border-color: var(--wil-orange);
+}
+
+.wil-card-accent {
+    flex: 0 0 8px;
+    height: 40px;
+    background: var(--wil-orange);
+    border-radius: 5px;
+}
+
+.wil-solution-card h3 {
+    font-size: clamp(19px, 1.6vw, 23px);
+    line-height: 1.25;
+    letter-spacing: -.035em;
+}
+
+.wil-solution-card h3 span {
+    display: inline-block;
+    margin-left: 7px;
+    font-weight: 400;
+}
+
+.wil-solution-card p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 7px 0 0;
+}
+
+/* Industries */
+
+.wil-industries {
+    background: var(--wil-carbon);
+    color: white;
+    padding-block: 22px;
+}
+
+.dark .wil-industries {
+    background: #101215;
+    border-block: 1px solid var(--wil-border);
+}
+
+.wil-industries-layout {
+    display: grid;
+    grid-template-columns: 235px 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.wil-industries-layout h2 {
+    font-size: clamp(27px, 2.5vw, 36px);
+    line-height: 1.05;
+    max-width: 230px;
+}
+
+.wil-industries-layout h2::after {
+    content: "";
+    display: block;
+    background: var(--wil-orange);
+    height: 5px;
+    width: 65px;
+    border-radius: 4px;
+    margin-top: 12px;
+}
+
+.wil-industries-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wil-industries-grid a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 20px;
+    border-left: 1px solid #46494f;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wil-industries-grid a span {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.wil-industries-grid a:hover {
+    color: #ff944d;
+}
+
+/* Portfolio */
+
+.wil-portfolio {
+    padding-block: 26px 30px;
+}
+
+.wil-portfolio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 18px;
+}
+
+.wil-filters {
+    flex: 1;
+    max-width: 760px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    overflow-x: auto;
+    min-width: 0;
+    scrollbar-width: thin;
+}
+
+.wil-filters button {
+    appearance: none;
+    flex-shrink: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--wil-ink);
+    padding: 12px 4px;
+    min-height: 44px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.wil-filters button[aria-pressed="true"] {
+    font-weight: 750;
+    border-bottom-color: var(--wil-orange);
+}
+
+.wil-portfolio-empty {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    min-height: 76px;
+    padding: 20px;
+    background: var(--wil-soft);
+    color: var(--wil-muted);
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+/* Location */
+
+.wil-location {
+    background: var(--wil-soft);
+}
+
+.wil-location-layout {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    padding-block: 22px;
+}
+
+.wil-location-layout h2 {
+    flex-shrink: 0;
+    font-size: clamp(24px, 2.1vw, 31px);
+}
+
+.wil-location-layout p {
+    padding-left: 36px;
+    border-left: 1px solid var(--wil-border);
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Contact */
+
+.wil-contact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--wil-carbon);
+    color: white;
+    padding-block: 30px;
+}
+
+.wil-contact::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 115px;
+    left: -20px;
+    bottom: -20px;
+    z-index: -1;
+    opacity: .9;
+    background: linear-gradient(145deg, #ff6b00, #b93600);
+    clip-path: polygon(
+        0 80%, 32% 80%, 32% 52%, 65% 52%,
+        65% 20%, 100% 20%, 100% 52%,
+        65% 52%, 65% 100%, 0 100%
+    );
+}
+
+.wil-contact-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding-left: 100px;
+}
+
+.wil-contact-layout h2 {
+    font-size: clamp(30px, 3.1vw, 48px);
+}
+
+.wil-contact-layout .wil-button {
+    flex-shrink: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+    .wil-container {
+        width: calc(100% - 48px);
+    }
+
+    .wil-hero-layout {
+        gap: 25px;
+    }
+
+    .wil-home h1 {
+        font-size: clamp(38px, 5.4vw, 60px);
+    }
+
+    .wil-solutions-grid {
+        gap: 12px;
+    }
+
+    .wil-industries-layout {
+        grid-template-columns: 180px 1fr;
+        gap: 20px;
+    }
+
+    .wil-industries-grid a {
+        padding-inline: 12px;
+        font-size: 13px;
+    }
+
+    .wil-portfolio-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .wil-filters {
+        flex: auto;
+        max-width: none;
+    }
+
+    .wil-contact-layout {
+        padding-left: 60px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .wil-container {
+        width: calc(100% - 36px);
+    }
+
+    .wil-hero-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding-block: 25px 18px;
+    }
+
+    .wil-home h1 {
+        font-size: clamp(34px, 9.2vw, 55px);
+        line-height: 1.02;
+    }
+
+    .wil-hero-copy > p {
+        font-size: 14px;
+        line-height: 1.55;
+        margin-block: 12px 18px;
+    }
+
+    .wil-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .wil-button {
+        width: 100%;
+        min-height: 45px;
+        font-size: 14px;
+    }
+
+    .wil-art {
+        width: min(70%, 280px);
+        aspect-ratio: 1.5;
+        margin-block: 5px 0;
+    }
+
+    .wil-home h2 {
+        font-size: 27px;
+    }
+
+    .wil-solutions {
+        padding-block: 20px 24px;
+    }
+
+    .wil-heading {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .wil-home .wil-text-link {
+        font-size: 12px;
+    }
+
+    .wil-solutions-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .wil-solution-card {
+        padding: 16px 13px;
+        gap: 12px;
+    }
+
+    .wil-card-accent {
+        flex-basis: 6px;
+        height: 36px;
+    }
+
+    .wil-solution-card h3 {
+        font-size: 18px;
+    }
+
+    .wil-solution-card p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .wil-industries-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .wil-industries-layout h2 {
+        max-width: none;
+    }
+
+    .wil-industries-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wil-industries-grid a {
+        border-left: 0;
+        border-bottom: 1px solid #46494f;
+        min-height: 44px;
+        padding: 10px 0;
+        font-size: 14px;
+    }
+
+    .wil-industries-grid a:last-child {
+        border-bottom: 0;
+    }
+
+    .wil-portfolio {
+        padding-block: 22px 24px;
+    }
+
+    .wil-filters {
+        justify-content: flex-start;
+        gap: 20px;
+        padding-bottom: 5px;
+    }
+
+    .wil-filters button {
+        font-size: 13px;
+    }
+
+    .wil-portfolio-empty {
+        min-height: 70px;
+        font-size: 14px;
+    }
+
+    .wil-location-layout {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding-block: 20px;
+    }
+
+    .wil-location-layout h2 {
+        font-size: 24px;
+    }
+
+    .wil-location-layout p {
+        padding: 0;
+        border: 0;
+        font-size: 14px;
+    }
+
+    .wil-contact-layout {
+        flex-direction: column;
+        align-items: stretch;
+        padding-left: 0;
+        gap: 16px;
+    }
+
+    .wil-contact-layout h2 {
+        font-size: 30px;
+    }
+
+    .wil-contact::before {
+        width: 85px;
+        height: 70px;
+        opacity: .6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wil-home *,
+    .wil-home *::before,
+    .wil-home *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+.wil-location-layout p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: #ff6b00;
+    color: #b34400;
+    font-weight: 700;
+}
+
+.dark .wil-location-layout p a {
+    color: #ff9b52;
+}

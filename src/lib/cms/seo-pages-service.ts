@@ -1,9 +1,11 @@
-import { supabaseAdmin } from "@/lib/supabase/admin";
+import { supabaseAdmin, isLocalCmsPreview } from "@/lib/supabase/admin";
 import type { SeoPage } from "./seo-pages";
 
 export async function getPublishedSeoPageBySlug(
   slug: string,
 ): Promise<SeoPage | null> {
+  if (isLocalCmsPreview()) return null;
+
   const { data, error } = await supabaseAdmin
     .from("seo_pages")
     .select("*")
@@ -19,6 +21,8 @@ export async function getPublishedSeoPageBySlug(
 }
 
 export async function getAllPublishedSeoPages(): Promise<SeoPage[]> {
+  if (isLocalCmsPreview()) return [];
+
   const { data, error } = await supabaseAdmin
     .from("seo_pages")
     .select("*")

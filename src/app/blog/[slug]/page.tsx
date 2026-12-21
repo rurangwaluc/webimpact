@@ -1,3 +1,4 @@
+import { demoArticles } from "@/lib/website/demo-articles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -59,6 +60,8 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const demo = demoArticles().find(item=>item.slug===slug);
+  if(demo)return {title:demo.title+" (Demo)",robots:{index:false,follow:false}};
   const post = await getPublishedBlogPostBySlug(slug);
 
   if (!post) {
@@ -159,6 +162,70 @@ function getText(formData: FormData, key: string) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
+  const demo = demoArticles().find(item=>item.slug===slug);
+
+  if (demo) {
+    const related = demoArticles().filter(item => item.slug !== slug);
+    const contents = parseMarkdownBlocks(demo.content).filter(
+      (block): block is Extract<MarkdownBlock, { type: "h2" | "h3" }> =>
+        block.type === "h2" || block.type === "h3"
+    );
+
+    return (
+      <main className="wil-site wil-final-editorial">
+        <div className="wil-site-container wil-final-section">
+          <nav className="wil-site-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/blog">Insights</Link>
+            <span> / </span><span>{demo.category}</span>
+          </nav>
+
+          <header className="wil-final-article-heading">
+            <span className="wil-final-eyebrow">{demo.category}</span>
+            <h1>{demo.title}</h1>
+            <p>{demo.reading_time_minutes} min read · Demonstration article</p>
+          </header>
+
+          {demo.cover_image_url && (
+            <img
+              src={demo.cover_image_url}
+              alt="Illustrative article cover"
+              className="wil-final-article-cover"
+              width={1200}
+              height={450}
+            />
+          )}
+
+          <div className="wil-final-reading-grid">
+            <aside>
+              <details className="wil-final-toc">
+                <summary>Table of contents</summary>
+                {contents.length ? contents.map(item => (
+                  <a key={item.id} href={`#${item.id}`}>{item.content}</a>
+                )) : <a href="#article-content">Article overview</a>}
+              </details>
+            </aside>
+
+            <article id="article-content" className="wil-final-reading">
+              <BlogMarkdown content={demo.content}/>
+            </article>
+
+            <aside className="wil-final-related">
+              <h2>Related articles</h2>
+              {related.map(item => (
+                <Link key={item.slug} href={`/blog/${item.slug}`}>
+                  {item.cover_image_url && (
+                    <img src={item.cover_image_url} alt=""/>
+                  )}
+                  <span>{item.title}</span>
+                </Link>
+              ))}
+            </aside>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   const maybePost = await getPublishedBlogPostBySlug(slug);
 
   if (!maybePost) {
@@ -288,7 +355,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <main className="bg-white dark:bg-[#070707]">
+    <main className="wil-public-page wil-site wil-final-published bg-white dark:bg-[#15171b]">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -316,16 +383,16 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       <section className="px-4 pb-10 pt-8 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
         <div className="mx-auto max-w-7xl">
-          <div className="relative rounded-[15px] border-y border-black/10 dark:border-y-white/10 border-l-2 border-r-2 border-l-[#fd5b38] border-r-[#fd5b38] bg-[#f7f7f7] p-3 shadow-2xl shadow-black/[0.06] dark:bg-[#111111] sm:p-4">
-            <div className="pointer-events-none absolute left-[-120px] top-[-120px] h-96 w-96 rounded-full bg-[#fd5b38]/15 blur-3xl" />
+          <div className="relative rounded-lg border-y border-black/10 dark:border-y-white/10 border-l-2 border-r-2 border-l-[#ff6b00] border-r-[#ff6b00] bg-[#f4f5f7] p-3 dark:bg-[#22252b] sm:p-4">
+            <div className="pointer-events-none absolute left-[-120px] top-[-120px] h-96 w-96 rounded-full bg-[#ff6b00]/15 blur-3xl" />
             <div className="pointer-events-none absolute bottom-[-140px] right-[-140px] h-96 w-96 rounded-full bg-black/[0.05] blur-3xl dark:bg-white/10" />
 
-            <div className="relative grid gap-0 rounded-[15px] bg-white dark:bg-[#070707] lg:grid-cols-[320px_minmax(0,1fr)]">
+            <div className="relative grid gap-0 rounded-lg bg-white dark:bg-[#15171b] lg:grid-cols-[320px_minmax(0,1fr)]">
               <aside className="hidden border-r border-black/10 bg-black/[0.015] p-6 dark:border-white/10 dark:bg-white/[0.025] lg:block">
                 <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2">
                   <Link
                     href="/blog"
-                    className="inline-flex items-center gap-2 text-sm font-black text-[#fd5b38] transition hover:gap-3"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[#ff6b00] transition hover:gap-3"
                   >
                     <ArrowRight className="h-4 w-4 rotate-180" />
                     Back to blog
@@ -333,7 +400,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                   {tableOfContents.length > 0 ? (
                     <div className="mt-10">
-                      <p className="text-xs font-black uppercase tracking-[0.2em] text-black/40 dark:text-white/40">
+                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-black/40 dark:text-white/40">
                         Table of contents
                       </p>
 
@@ -355,8 +422,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                     </div>
                   ) : null}
 
-                  <div className="mt-8 rounded-[1.75rem] border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-[#111111]">
-                    <p className="text-xs font-black uppercase tracking-[0.18em] text-[#fd5b38]">
+                  <div className="mt-8 rounded-lg border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-[#22252b]">
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff6b00]">
                       Share this article
                     </p>
 
@@ -367,8 +434,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </div>
               </aside>
 
-              <article className="min-w-0 overflow-hidden rounded-r-[2.35rem]">
-                <div className="relative overflow-hidden rounded-t-[2.35rem] bg-black lg:rounded-tl-none lg:rounded-tr-[2.35rem]">
+              <article className="wil-final-published-article min-w-0">
+                <div className="wil-final-published-cover relative overflow-hidden">
                   {post.cover_image_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -382,24 +449,24 @@ export default async function BlogPostPage({ params }: PageProps) {
                     </div>
                   )}
 
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+
 
                   <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2 sm:left-7 sm:top-7">
-                    <span className="inline-flex rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.12em] text-black backdrop-blur">
+                    <span className="inline-flex rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-black backdrop-blur">
                       {post.category}
                     </span>
 
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.12em] text-white/80 backdrop-blur-xl">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white/80 backdrop-blur-xl">
                       <Clock3 className="h-3.5 w-3.5" />
                       {post.reading_time_minutes} min read
                     </span>
                   </div>
                 </div>
 
-                <header className="border-b border-black/10 px-6 py-8 dark:border-white/10 sm:px-8 lg:px-12 lg:py-12">
+                <header className="wil-final-published-heading border-b border-black/10 px-6 py-8 dark:border-white/10 sm:px-8 lg:px-12 lg:py-12">
                   <Link
                     href="/blog"
-                    className="inline-flex items-center gap-2 text-sm font-black text-[#fd5b38] transition hover:gap-3 lg:hidden"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[#ff6b00] transition hover:gap-3 lg:hidden"
                   >
                     <ArrowRight className="h-4 w-4 rotate-180" />
                     Back to blog
@@ -407,7 +474,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                   <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-bold text-black/45 dark:text-white/45 lg:mt-0">
                     <span className="inline-flex items-center gap-2">
-                      <CalendarDays className="h-4 w-4 text-[#fd5b38]" />
+                      <CalendarDays className="h-4 w-4 text-[#ff6b00]" />
                       {formatDate(post.published_at || post.created_at)}
                     </span>
 
@@ -433,7 +500,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   </div>
                 </header>
 
-                <div className="bg-white px-6 py-10 dark:bg-[#070707] sm:px-8 lg:px-12 lg:py-14">
+                <div className="bg-white px-6 py-10 dark:bg-[#15171b] sm:px-8 lg:px-12 lg:py-14">
                   <div className="mx-auto max-w-[760px]">
                     <BlogMarkdown content={parts.slice(0, mid).join("\n\n")} />
 
@@ -450,10 +517,10 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       <section className="px-4 pb-12 sm:px-6 lg:px-8 lg:pb-20">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-          <div className="rounded-[15px] border-y border-black/10 dark:border-y-white/10 border-l-2 border-r-2 border-l-[#fd5b38] border-r-[#fd5b38] bg-[#f7f7f7] p-6 shadow-2xl shadow-black/[0.06] dark:bg-[#111111] sm:p-8 lg:p-10">
+          <div className="rounded-lg border-y border-black/10 dark:border-y-white/10 border-l-2 border-r-2 border-l-[#ff6b00] border-r-[#ff6b00] bg-[#f4f5f7] p-6 dark:bg-[#22252b] sm:p-8 lg:p-10">
             <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.22em] text-[#fd5b38]">
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff6b00]">
                   Need this solved?
                 </p>
 
@@ -470,7 +537,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <div className="grid gap-3 sm:grid-cols-2 lg:w-[320px] lg:grid-cols-1">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fd5b38] px-6 py-4 text-sm font-black text-white shadow-lg shadow-[#fd5b38]/25 transition hover:-translate-y-0.5 hover:bg-[#e84a2b]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ff6b00] px-6 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#e65f00]"
                 >
                   Start a project
                   <ArrowRight className="h-4 w-4" />
@@ -478,7 +545,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                 <Link
                   href="/work"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-black/10 bg-white px-6 py-4 text-sm font-black text-black transition hover:border-[#fd5b38] hover:text-[#fd5b38] dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-black/10 bg-white px-6 py-4 text-sm font-bold text-black transition hover:border-[#ff6b00] hover:text-[#ff6b00] dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
                 >
                   View case studies
                   <ExternalLink className="h-4 w-4" />
@@ -487,8 +554,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           </div>
 
-          <div className="rounded-[15px] border border-black/10 bg-[#f7f7f7] p-6 shadow-2xl shadow-black/[0.06] dark:border-white/10 dark:bg-[#111111] sm:p-8">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#fd5b38] text-white">
+          <div className="rounded-lg border border-black/10 bg-[#f4f5f7] p-6 dark:border-white/10 dark:bg-[#22252b] sm:p-8">
+            <div className="grid h-12 w-12 place-items-center rounded-lg bg-[#ff6b00] text-white">
               <Sparkles className="h-5 w-5" />
             </div>
 
@@ -521,10 +588,10 @@ export default async function BlogPostPage({ params }: PageProps) {
       {relatedPosts.length > 0 ? (
         <section className="px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
           <div className="mx-auto max-w-7xl">
-            <div className="rounded-[15px] border border-black/10 bg-[#f7f7f7] p-6 shadow-2xl shadow-black/[0.06] dark:border-white/10 dark:bg-[#111111] sm:p-8 lg:p-10">
+            <div className="rounded-lg border border-black/10 bg-[#f4f5f7] p-6 dark:border-white/10 dark:bg-[#22252b] sm:p-8 lg:p-10">
               <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.22em] text-[#fd5b38]">
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff6b00]">
                     Keep reading
                   </p>
 
@@ -535,7 +602,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-2 text-sm font-black text-[#fd5b38] transition hover:gap-3"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#ff6b00] transition hover:gap-3"
                 >
                   View all articles
                   <ArrowRight className="h-4 w-4" />
@@ -549,8 +616,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                     href={`/blog/${item.slug}`}
                     className="group"
                   >
-                    <article className="h-full rounded-[15px] border border-black/10 bg-white p-3 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/[0.08] dark:border-white/10 dark:bg-[#070707]">
-                      <div className="relative aspect-[4/3] overflow-hidden rounded-tr-[15px] rounded-[1.5rem] bg-black">
+                    <article className="h-full rounded-lg border border-black/10 bg-white p-3 transition hover:-translate-y-1 dark:border-white/10 dark:bg-[#15171b]">
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-tr-[15px] rounded-lg bg-black">
                         {item.cover_image_url ? (
                           // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -566,12 +633,12 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
 
-                        <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-black text-black backdrop-blur">
+                        <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-black backdrop-blur">
                           {item.category}
                         </span>
                       </div>
 
-                      <h3 className="mt-5 px-2 text-[35px]  font-semibold leading-tight tracking-[-0.04em] text-black transition group-hover:text-[#fd5b38] dark:text-white dark:group-hover:text-[#fd5b38]">
+                      <h3 className="mt-5 px-2 text-[35px] font-semibold leading-tight tracking-[-0.04em] text-black transition group-hover:text-[#ff6b00] dark:text-white dark:group-hover:text-[#ff6b00]">
                         {item.title}
                       </h3>
 
@@ -621,7 +688,7 @@ function BlogMarkdown({ content }: { content: string }) {
 
         if (block.type === "image") {
           return (
-            <figure key={index} className="my-10 overflow-hidden rounded-[15px]">
+            <figure key={index} className="my-10 overflow-hidden rounded-lg">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={block.url}
@@ -644,9 +711,9 @@ function BlogMarkdown({ content }: { content: string }) {
               {block.items.map((item, itemIndex) => (
                 <li
                   key={itemIndex}
-                  className="flex gap-3 rounded-2xl border border-black/10 bg-black/[0.025] p-4 text-[15px] font-semibold leading-7 text-black/68 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/68"
+                  className="flex gap-3 rounded-lg border border-black/10 bg-black/[0.025] p-4 text-[15px] font-semibold leading-7 text-black/68 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/68"
                 >
-                  <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#fd5b38]" />
+                  <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#ff6b00]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -658,7 +725,7 @@ function BlogMarkdown({ content }: { content: string }) {
           return (
             <blockquote
               key={index}
-              className="my-8 rounded-[15px] border border-[#fd5b38]/20 bg-[#fd5b38]/10 p-6 text-xl font-semibold leading-8 tracking-[-0.035em] text-black dark:text-white"
+              className="my-8 rounded-lg border border-[#ff6b00]/20 bg-[#ff6b00]/10 p-6 text-xl font-semibold leading-8 tracking-[-0.035em] text-black dark:text-white"
             >
               {block.content}
             </blockquote>

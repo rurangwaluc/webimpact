@@ -9,6 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         disallow: [
+          "/demo/",
           "/admin",
           "/admin/",
           "/admin/login",

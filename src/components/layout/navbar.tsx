@@ -1,280 +1,308 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import "./wil-navigation.css";
 
-const navItems = [
-  {
-    href: "/services",
-    label: "Services",
-    hint: "Websites, software, SaaS & automation",
-  },
-  { href: "/work", label: "Work", hint: "Real systems and case studies" },
-  { href: "/about", label: "About", hint: "Who builds your systems" },
-  { href: "/blog", label: "Blog", hint: "Software, SEO and growth insights" },
-  {
-    href: "/contact",
-    label: "Contact",
-    hint: "Start with a free consultation",
-  },
+const solutions = [
+  { label: "SaaS development", href: "/services/saas-development" },
+  { label: "Business systems", href: "/services/business-systems" },
+  { label: "Websites & e-commerce", href: "/services/web-development" },
+  { label: "Automation & AI", href: "/services/ai-automation" },
+  { label: "Custom software", href: "/services/software-development" },
+];
+
+const industries = [
+  { label: "Retail & wholesale", href: "/industries/retail-wholesale" },
+  { label: "Distribution", href: "/industries/distribution" },
+  { label: "Professional services", href: "/industries/professional-services" },
+  { label: "Media & publishing", href: "/industries/media-publishing" },
 ];
 
 export function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [themeReady, setThemeReady] = useState(false);
-  const lastScrolled = useRef(false);
-
+  const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
+  const [mobile, setMobile] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const readyId = requestAnimationFrame(() => {
-      setThemeReady(true);
-    });
+    const query = window.matchMedia("(max-width: 900px)");
 
-    function handleScroll() {
-      const nextScrolled = window.scrollY > 10;
-
-      if (lastScrolled.current === nextScrolled) return;
-
-      lastScrolled.current = nextScrolled;
-      setScrolled(nextScrolled);
-    }
-
-    const scrollId = requestAnimationFrame(handleScroll);
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      cancelAnimationFrame(readyId);
-      cancelAnimationFrame(scrollId);
-      window.removeEventListener("scroll", handleScroll);
+    const update = () => {
+      setIsMobileViewport(query.matches);
+      setMobile(false);
+      setDropdown(null);
     };
+
+    update();
+    query.addEventListener("change", update);
+
+    return () => query.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (isMobileViewport && !mobile) {
+      navRef.current?.setAttribute("inert", "");
+    } else {
+      navRef.current?.removeAttribute("inert");
+    }
+  }, [isMobileViewport, mobile]);
+  const [dropdown, setDropdown] = useState<string | null>(null);
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (menuButtonRef.current?.getAttribute("aria-expanded") === "true") {
+          menuButtonRef.current.focus();
+        }
+        setMobile(false);
+        setDropdown(null);
+      }
     };
-  }, [open]);
 
-  const isDark = resolvedTheme === "dark";
-  const logoSrc = themeReady && isDark ? "/logo.webp" : "/darkLogo.webp";
+    window.addEventListener("keydown", close);
+
+    return () => window.removeEventListener("keydown", close);
+  }, []);
+
+  const closeMenu = () => {
+    setMobile(false);
+    setDropdown(null);
+  };
+
+  if (pathname.startsWith("/admin")) return null;
+
+  const themeButton = (
+    <button
+      type="button"
+      className="wil-theme-toggle"
+      aria-label="Switch color theme"
+      onClick={() =>
+        setTheme(resolvedTheme === "dark" ? "light" : "dark")
+      }
+    >
+      <svg
+        className="wil-moon"
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      >
+        <path d="M20 15a8.5 8.5 0 0 1-11-11 9 9 0 1 0 11 11Z" />
+      </svg>
+
+      <svg
+        className="wil-sun"
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </svg>
+    </button>
+  );
 
   return (
-    <>
-      <header
-        className={cn(
-          "sticky top-0 z-50 w-full px-3 pt-3 transition-opacity duration-300 sm:px-5",
-          open
-            ? "pointer-events-none opacity-0 lg:pointer-events-auto lg:opacity-100"
-            : "",
-        )}
-      >
-        <div
-          className={cn(
-            "mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-[15px] border-y border-black/10 border-l-2 border-r-2 border-l-[#fd5b38] border-r-[#fd5b38] transition-all duration-300",
-            scrolled
-              ? "border-black/10 bg-white/82 px-3 py-2 shadow-2xl shadow-black/[0.08] backdrop-blur-2xl dark:border-white/10 dark:bg-[#070707]/82"
-              : "border-black/5 bg-white/70 px-3 py-2.5 shadow-xl shadow-black/[0.04] backdrop-blur-xl dark:border-white/10 dark:bg-[#070707]/70",
-          )}
+    <MotionConfig reducedMotion="user">
+    <header className="wil-header">
+      <div className="wil-nav-container">
+        <Link
+          href="/"
+          className="wil-brand"
+          onClick={closeMenu}
+          aria-label="WebImpact Lab home"
         >
+          <Image
+            src="/brand/logo-light.svg"
+            alt="WebImpact Lab"
+            width={234}
+            height={54}
+            className="wil-logo-light"
+            priority
+          />
+          <Image
+            src="/brand/logo-dark.svg"
+            alt="WebImpact Lab"
+            width={234}
+            height={54}
+            className="wil-logo-dark"
+            priority
+          />
+        </Link>
+
+        <nav
+          ref={navRef}
+          id="wil-main-navigation"
+          aria-hidden={isMobileViewport && !mobile ? true : undefined}
+          aria-label="Main navigation"
+          className={"wil-nav" + (mobile ? " wil-nav-open" : "")}
+        >
+          {[
+            { label: "Solutions", items: solutions },
+            { label: "Industries", items: industries },
+          ].map((group) => (
+            <div className="wil-nav-group" key={group.label}>
+              <button
+                type="button"
+                aria-expanded={dropdown === group.label}
+                aria-controls={"wil-dropdown-" + group.label.toLowerCase()}
+                className={
+                  "wil-nav-link" +
+                  (
+                    group.items.some(item =>
+                      pathname === item.href ||
+                      pathname.startsWith(item.href + "/")
+                    ) ||
+                    (group.label === "Solutions" && pathname === "/services") ||
+                    (group.label === "Industries" && pathname === "/industries")
+                      ? " wil-nav-active"
+                      : ""
+                  )
+                }
+                onClick={() =>
+                  setDropdown(
+                    dropdown === group.label ? null : group.label
+                  )
+                }
+              >
+                {group.label}
+                <span className="wil-chevron" aria-hidden="true" />
+              </button>
+
+              <AnimatePresence initial={false}>
+              {dropdown === group.label && (
+                <motion.div
+                  id={"wil-dropdown-" + group.label.toLowerCase()}
+                  className="wil-nav-dropdown wil-animated-dropdown"
+                  initial={{ opacity: 0, height: 0, y: -4 }}
+                  animate={{ opacity: 1, height: "auto", y: 0 }}
+                  exit={{ opacity: 0, height: 0, y: -4 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="wil-dropdown-inner">
+                  {group.items.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={closeMenu}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                  </div>
+                </motion.div>
+              )}
+              </AnimatePresence>
+            </div>
+          ))}
+
           <Link
-            href="/"
-            className="group relative block h-10 w-[160px] min-w-0 overflow-hidden sm:h-12 sm:w-[220px]"
-            onClick={() => setOpen(false)}
-            aria-label="WebImpact Lab home"
+            href="/work"
+            onClick={closeMenu}
+            aria-current={
+              pathname === "/work" || pathname.startsWith("/work/")
+                ? "page"
+                : undefined
+            }
+          >Our Work</Link>
+          <Link
+            href="/about"
+            onClick={closeMenu}
+            aria-current={
+              pathname === "/about" || pathname.startsWith("/about/")
+                ? "page"
+                : undefined
+            }
+          >About</Link>
+          <Link
+            href="/contact"
+            onClick={closeMenu}
+            aria-current={
+              pathname === "/contact" || pathname.startsWith("/contact/")
+                ? "page"
+                : undefined
+            }
+          >Contact</Link>
+
+          <Link
+            href="/contact"
+            className="wil-mobile-contact"
+            onClick={closeMenu}
           >
-            <Image
-              src={logoSrc}
-              alt="WebImpact Lab"
-              fill
-              priority
-              sizes="(max-width: 640px) 160px, 220px"
-              className="object-contain object-left transition duration-300 group-hover:scale-[1.02]"
-            />
+            Let&apos;s talk
+          </Link>
+        </nav>
+
+        <div className="wil-nav-actions">
+          {themeButton}
+
+          <Link href="/contact" className="wil-header-cta">
+            Let&apos;s talk
           </Link>
 
-          <nav
-            className="hidden items-center gap-1 rounded-[15px] border border-black/10 bg-black/[0.025] p-1 dark:border-white/10 dark:bg-white/[0.04] lg:flex"
-            aria-label="Main navigation"
+          <button
+            type="button"
+            ref={menuButtonRef}
+            className="wil-menu-toggle"
+            aria-label={mobile ? "Close navigation" : "Open navigation"}
+            aria-controls="wil-main-navigation"
+            aria-expanded={mobile}
+            onClick={() => {
+              if (mobile) closeMenu();
+              else setMobile(true);
+            }}
           >
-            {navItems.slice(0, 4).map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="group relative rounded-[12px] px-4 py-2 text-sm font-black text-black/60 transition hover:bg-white hover:text-[#fd5b38] hover:shadow-sm dark:text-white/60 dark:hover:bg-white/[0.08] dark:hover:text-[#fd5b38]"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              aria-label="Toggle dark and light mode"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              className="group relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-[15px] border border-black/10 bg-black/[0.03] text-black shadow-sm transition hover:-translate-y-0.5 hover:border-[#fd5b38]/40 hover:text-[#fd5b38] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:text-[#fd5b38] sm:h-11 sm:w-11"
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
             >
-              <span className="absolute inset-0 scale-0 rounded-[15px] bg-[#fd5b38]/10 transition group-hover:scale-100" />
-              {themeReady && isDark ? (
-                <Sun className="relative h-[18px] w-[18px]" />
-              ) : (
-                <Moon className="relative h-[18px] w-[18px]" />
-              )}
-            </button>
-
-            <Link
-              href="/contact"
-              className="hidden items-center gap-2 rounded-[15px] bg-[#fd5b38] px-5 py-3 text-sm font-black text-white shadow-lg shadow-[#fd5b38]/20 transition hover:-translate-y-0.5 hover:bg-[#e84a2b] md:inline-flex"
-            >
-              Book audit
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-
-            <button
-              type="button"
-              aria-label="Open menu"
-              aria-expanded={open}
-              onClick={() => setOpen(true)}
-              className="group relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-[15px] border border-black/10 bg-black/[0.03] text-black shadow-sm transition hover:border-[#fd5b38]/40 hover:text-[#fd5b38] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:text-[#fd5b38] lg:hidden sm:h-11 sm:w-11"
-            >
-              <span className="absolute inset-0 scale-0 rounded-[15px] bg-[#fd5b38]/10 transition group-hover:scale-100" />
-              <Menu className="relative h-5 w-5" />
-            </button>
-          </div>
+              <motion.line
+                x1="4" y1="6" x2="20" y2="6"
+                animate={{
+                  rotate: mobile ? 45 : 0,
+                  y: mobile ? 6 : 0,
+                }}
+                style={{ transformOrigin: "12px 6px" }}
+                transition={{ duration: 0.24 }}
+              />
+              <motion.line
+                x1="4" y1="12" x2="20" y2="12"
+                animate={{ opacity: mobile ? 0 : 1 }}
+                transition={{ duration: 0.15 }}
+              />
+              <motion.line
+                x1="4" y1="18" x2="20" y2="18"
+                animate={{
+                  rotate: mobile ? -45 : 0,
+                  y: mobile ? -6 : 0,
+                }}
+                style={{ transformOrigin: "12px 18px" }}
+                transition={{ duration: 0.24 }}
+              />
+            </svg>
+          </button>
         </div>
-      </header>
-
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            className="fixed inset-0 z-[80] bg-black/45 p-3 backdrop-blur-md sm:p-5 lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: -18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -14, scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 420, damping: 34 }}
-              className="h-full max-h-[calc(100svh-1.5rem)] w-full overflow-hidden rounded-[15px] border border-black/10 bg-white shadow-2xl shadow-black/25 dark:border-white/10 dark:bg-[#080808]"
-              aria-label="Mobile menu"
-            >
-              <div className="relative flex h-full flex-col">
-                <div className="pointer-events-none absolute right-[-80px] top-[-80px] h-56 w-56 rounded-full bg-[#fd5b38]/20 blur-3xl" />
-
-                <div className="relative flex items-center justify-between gap-4 border-b border-black/10 p-5 dark:border-white/10">
-                  <Link
-                    href="/"
-                    onClick={() => setOpen(false)}
-                    className="relative h-11 w-[176px] overflow-hidden"
-                    aria-label="WebImpact Lab home"
-                  >
-                    <Image
-                      src={logoSrc}
-                      alt="WebImpact Lab"
-                      fill
-                      priority
-                      sizes="176px"
-                      className="object-contain object-left"
-                    />
-                  </Link>
-
-                  <button
-                    type="button"
-                    aria-label="Close menu"
-                    onClick={() => setOpen(false)}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-[15px] bg-[#fd5b38] text-white shadow-lg shadow-[#fd5b38]/20"
-                  >
-                    <X className="h-5 w-5" />
-                  </button>
-                </div>
-
-                <div className="relative flex-1 overflow-y-auto p-3">
-                  <div className="rounded-[15px] border border-[#fd5b38]/20 bg-[#fd5b38]/10 p-4">
-                    <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#fd5b38]">
-                      Rwanda-first systems company
-                    </p>
-
-                    <h2 className="mt-3 text-xl font-black leading-tight tracking-[-0.04em] text-black dark:text-white">
-                      Websites, SaaS, dashboards and systems that create
-                      business control.
-                    </h2>
-                  </div>
-
-                  <nav className="mt-3 grid gap-2" aria-label="Mobile navigation">
-                    {navItems.map((item, index) => (
-                      <motion.div
-                        key={item.href}
-                        initial={{ opacity: 0, x: 18 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{
-                          delay: 0.06 + index * 0.045,
-                          duration: 0.28,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                      >
-                        <Link
-                          href={item.href}
-                          onClick={() => setOpen(false)}
-                          className="group flex items-center justify-between rounded-[15px] border border-black/10 bg-black/[0.025] p-4 transition hover:border-[#fd5b38]/40 hover:bg-[#fd5b38]/10 dark:border-white/10 dark:bg-white/[0.04]"
-                        >
-                          <span>
-                            <span className="block text-base font-black text-black dark:text-white">
-                              {item.label}
-                            </span>
-                            <span className="mt-1 block text-xs font-semibold text-black/48 dark:text-white/48">
-                              {item.hint}
-                            </span>
-                          </span>
-
-                          <span className="grid h-9 w-9 place-items-center rounded-[15px] bg-white text-[#fd5b38] shadow-sm transition group-hover:translate-x-1 dark:bg-white/[0.08]">
-                            <ArrowRight className="h-4 w-4" />
-                          </span>
-                        </Link>
-                      </motion.div>
-                    ))}
-                  </nav>
-                </div>
-
-                <div className="relative border-t border-black/10 p-3 dark:border-white/10">
-                  <div className="grid gap-3 min-[390px]:grid-cols-2">
-                    <Link
-                      href="/contact"
-                      onClick={() => setOpen(false)}
-                      className="inline-flex items-center justify-center gap-2 rounded-[15px] bg-[#fd5b38] px-5 py-4 text-sm font-black text-white shadow-lg shadow-[#fd5b38]/25"
-                    >
-                      Book audit
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-
-                    <Link
-                      href="https://wa.me/+250785587830"
-                      onClick={() => setOpen(false)}
-                      className="inline-flex items-center justify-center rounded-[15px] border border-black/10 px-5 py-4 text-sm font-black text-black transition hover:border-[#fd5b38]/40 hover:text-[#fd5b38] dark:border-white/10 dark:text-white"
-                    >
-                      WhatsApp
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </>
+      </div>
+    </header>
+    </MotionConfig>
   );
 }

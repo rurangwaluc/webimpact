@@ -1,6 +1,6 @@
 import "server-only";
 
-import { supabaseAdmin } from "@/lib/supabase/admin";
+import { supabaseAdmin, isLocalCmsPreview } from "@/lib/supabase/admin";
 
 export type WorkProject = {
   id: string;
@@ -25,6 +25,8 @@ const workFields =
   "id,title,slug,client_name,project_type,summary,problem,solution,result,cover_image_url,live_url,is_featured,status,published_at,created_at,updated_at";
 
 export async function getPublishedWorkProjects() {
+  if (isLocalCmsPreview()) return [];
+
   const { data, error } = await supabaseAdmin
     .from("work_projects")
     .select(workFields)
@@ -41,6 +43,8 @@ export async function getPublishedWorkProjects() {
 }
 
 export async function getFeaturedWorkProjects(limit = 3) {
+  if (isLocalCmsPreview()) return [];
+
   const { data, error } = await supabaseAdmin
     .from("work_projects")
     .select(workFields)
@@ -58,6 +62,8 @@ export async function getFeaturedWorkProjects(limit = 3) {
 }
 
 export async function getPublishedWorkProjectBySlug(slug: string) {
+  if (isLocalCmsPreview()) return null;
+
   const { data, error } = await supabaseAdmin
     .from("work_projects")
     .select(workFields)

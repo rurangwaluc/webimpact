@@ -1,16 +1,25 @@
+import { PwaRegistration } from "@/components/providers/pwa-registration";
 import type { Metadata } from "next";
-import { Quicksand } from "next/font/google";
+import { Manrope, Mulish } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import "./globals.css";
+import "./wil-website.css";
+import "./wil-public-pages.css";
+import "./wil04.css";
 
-const quicksand = Quicksand({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-quicksand",
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const mulish = Mulish({
+  subsets: ["latin"],
+  variable: "--font-mulish",
   display: "swap",
 });
 
@@ -21,7 +30,34 @@ export const metadata: Metadata = {
   },
   description:
     "WebImpact Lab is a software development company in Rwanda building websites, business systems, SaaS platforms, dashboards, e-commerce systems, and automation tools for companies in Rwanda, East Africa, and Africa.",
-  icons: { icon: "/siteIcon.webp" },
+  manifest: "/manifest.webmanifest",
+  applicationName: "WebImpact Lab",
+  icons: {
+    icon: [
+      {
+        url: "/icons/favicon.ico",
+        sizes: "any",
+      },
+      {
+        url: "/icons/favicon-light.svg",
+        type: "image/svg+xml",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icons/favicon-dark.svg",
+        type: "image/svg+xml",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+    apple: [
+      {
+        url: "/icons/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+    shortcut: "/icons/favicon.ico",
+  },
   keywords: [
     "software development company in Rwanda",
     "web development company in Rwanda",
@@ -56,7 +92,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={quicksand.variable}>
+    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${mulish.variable}`}>
       <body>
         <ThemeProvider>
           <Navbar />
@@ -65,6 +101,7 @@ export default function RootLayout({
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
+        <PwaRegistration />
       </body>
     </html>
   );
