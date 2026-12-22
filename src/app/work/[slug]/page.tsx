@@ -1,3 +1,7 @@
+import { caseStudies } from "@/lib/website/case-study-content";
+import { WilPremiumCaseStudy } from "@/components/website/wil-premium-case-study";
+import { isLocalCmsPreview } from "@/lib/supabase/admin";
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,7 +33,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({
+async function existingGenerateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -83,7 +87,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function WorkCaseStudyPage({ params }: PageProps) {
+async function existingProjectPage({ params }: PageProps) {
   const { slug } = await params;
 
   const demo = demoProjects().find(item => item.slug === slug);
@@ -225,4 +229,65 @@ export default async function WorkCaseStudyPage({ params }: PageProps) {
       </section>
     </main>
   );
+}
+
+
+export async function generateMetadata(
+  props: Parameters<typeof existingGenerateMetadata>[0]
+) {
+  const { slug } = await props.params;
+
+  const study = caseStudies.find(item => item.slug === slug);
+
+  if (study && isLocalCmsPreview()) {
+    return {
+      title: `${study.title} — Demo Case Study`,
+      description: study.introduction,
+      robots: {
+        index: false,
+        follow: true,
+      },
+      alternates: {
+        canonical: `/work/${study.slug}`,
+      },
+      openGraph: {
+        title: `${study.title} | WebImpact Lab`,
+        description: study.introduction,
+        url: `https://www.webimpactlab.com/work/${study.slug}`,
+        type: "website" as const,
+      },
+    };
+  }
+
+  if (study && !isLocalCmsPreview()) {
+    return {
+      title: "Project not found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  return existingGenerateMetadata(props);
+}
+
+export default async function Page(
+  props: Parameters<typeof existingProjectPage>[0]
+) {
+  const { slug } = await props.params;
+
+  const study = caseStudies.find(item => item.slug === slug);
+
+  if (study) {
+    if (!isLocalCmsPreview()) notFound();
+
+    const project = demoProjects().find(item => item.slug === study.slug);
+
+    if (!project) notFound();
+
+    return <WilPremiumCaseStudy project={project} study={study} />;
+  }
+
+  return existingProjectPage(props);
 }

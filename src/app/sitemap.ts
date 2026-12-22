@@ -43,6 +43,14 @@ async function existingSitemap(): Promise<MetadataRoute.Sitemap> {
     "/about",
     "/services",
     "/services/software-development",
+    "/industries/retail-wholesale",
+    "/industries/distribution",
+    "/industries/professional-services",
+    "/industries/media-publishing",
+
+    "/services/technology-consulting",
+    "/services/maintenance-support",
+
     "/services/web-development",
     "/services/business-systems",
     "/services/saas-development",

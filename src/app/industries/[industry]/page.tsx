@@ -1,57 +1,54 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { industries } from "@/lib/website/landing-pages";
-import { WebsiteLandingPage } from "@/components/website/landing-page";
+
+import { industries } from "@/lib/website/industry-content";
+import { WilPremiumIndustry } from "@/components/website/wil-premium-industry";
 
 type Props = {
   params: Promise<{ industry: string }>;
 };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
-  return industries.map((page) => ({
-    industry: page.slug,
+  return industries.map(industry => ({
+    industry: industry.slug,
   }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { industry } = await params;
-  const page = industries.find((item) => item.slug === industry);
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { industry: slug } = await params;
 
-  if (!page) notFound();
+  const industry = industries.find(item => item.slug === slug);
+
+  if (!industry) {
+    return {
+      title: "Industry not found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   return {
-    title: page.title,
-    description: page.description,
+    title: `${industry.title} Technology Solutions in Rwanda`,
+    description: industry.seoDescription,
     alternates: {
-      canonical: `/industries/${page.slug}`,
+      canonical: `/industries/${industry.slug}`,
     },
     openGraph: {
-      title: page.title,
-      description: page.description,
-      url: `/industries/${page.slug}`,
+      title: `${industry.title} Solutions | WebImpact Lab`,
+      description: industry.seoDescription,
+      url: `https://www.webimpactlab.com/industries/${industry.slug}`,
       type: "website",
-    },
-    twitter: {
-      card: "summary",
-      title: page.title,
-      description: page.description,
     },
   };
 }
 
 export default async function Page({ params }: Props) {
-  const { industry } = await params;
-  const page = industries.find((item) => item.slug === industry);
+  const { industry: slug } = await params;
 
-  if (!page) notFound();
+  const industry = industries.find(item => item.slug === slug);
 
-  return (
-    <WebsiteLandingPage
-      page={page}
-      group="industries"
-      related={industries.filter((item) => item.slug !== page.slug)}
-    />
-  );
+  if (!industry) notFound();
+
+  return <WilPremiumIndustry industry={industry} />;
 }
