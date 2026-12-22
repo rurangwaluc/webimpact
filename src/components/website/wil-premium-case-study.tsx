@@ -45,6 +45,49 @@ function projectName(title: string) {
     : title;
 }
 
+
+function extractCapabilities(content: string) {
+  const lines = content.split(/\r?\n/);
+  const heading = lines.findIndex(line =>
+    /^\s*(?:key features|key capabilities|features|core features)\s*:\s*$/i.test(line)
+  );
+
+  if (heading < 0) {
+    return { content, capabilities: [] as string[] };
+  }
+
+  const capabilities: string[] = [];
+  let end = heading + 1;
+
+  while (end < lines.length) {
+    const line = lines[end].trim();
+
+    if (!line) {
+      end++;
+      continue;
+    }
+
+    const item = line.match(/^(?:[-*•]|\d+[.)])\s+(.+)$/);
+
+    if (!item) break;
+
+    capabilities.push(item[1].trim());
+    end++;
+  }
+
+  if (!capabilities.length) {
+    return { content, capabilities };
+  }
+
+  return {
+    content: [
+      ...lines.slice(0, heading),
+      ...lines.slice(end),
+    ].join("\n").trim(),
+    capabilities,
+  };
+}
+
 function CaseText({ content }: { content: string }) {
   return (
     <div className="wil08-case-prose">
@@ -77,6 +120,18 @@ export function WilPremiumCaseStudy({
   const liveUrl = safeExternalUrl(project.live_url);
   const imageUrl = project.cover_image_url;
 
+
+  const extracted = extractCapabilities(study.solution || "");
+
+  const capabilities = [
+    ...study.capabilities,
+    ...extracted.capabilities
+      .filter(title => !study.capabilities.some(
+        item => item.title.trim().toLowerCase() === title.toLowerCase()
+      ))
+      .map(title => ({ title, description: "" })),
+  ];
+
   const sections = [
     {
       title: "The problem",
@@ -86,7 +141,7 @@ export function WilPremiumCaseStudy({
     {
       title: "The solution",
       icon: Layers,
-      content: study.solution,
+      content: extracted.content,
     },
     {
       title: isDemo ? "Intended outcomes" : "The outcome",
@@ -225,44 +280,37 @@ export function WilPremiumCaseStudy({
         <section className="wil-site-container wil08-section">
           <h2>Project overview</h2>
 
-          <div className="wil08-analysis-desktop">
-            {sections.map(({ title, content, icon: Icon }) => (
-              <article className="wil08-panel" key={title}>
-                <h3>
-                  <Icon size={21} aria-hidden="true" />
-                  {title}
-                </h3>
-                <CaseText content={content} />
-              </article>
-            ))}
-          </div>
 
-          <div className="wil08-analysis-mobile">
-            {sections.map(({ title, content, icon: Icon }, index) => (
-              <details className="wil08-panel" key={title} open={index === 0}>
-                <summary>
-                  <Icon size={20} aria-hidden="true" />
-                  <span>{title}</span>
-                  <span className="wil08-expand" aria-hidden="true">⌄</span>
-                </summary>
-                <CaseText content={content} />
-              </details>
+          <div className="wil08b-editorial">
+            {sections.map(({ title, content, icon: Icon }) => (
+              <article className="wil08b-editorial-row" key={title}>
+                <header className="wil08b-editorial-heading">
+                  <span className="wil08b-editorial-icon">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <h3>{title}</h3>
+                </header>
+
+                <div className="wil08b-editorial-content">
+                  <CaseText content={content} />
+                </div>
+              </article>
             ))}
           </div>
         </section>
       )}
 
-      {study.capabilities.length > 0 && (
+      {capabilities.length > 0 && (
         <section className="wil-site-container wil08-section">
           <h2>Key capabilities</h2>
 
           <div className="wil08-capabilities">
-            {study.capabilities.map(item => (
-              <article className="wil08-panel wil08-capability" key={item.title}>
+            {capabilities.map((item, index) => (
+              <article className="wil08-panel wil08-capability" key={`${item.title}-${index}`}>
                 <CheckCircle2 size={20} aria-hidden="true" />
                 <div>
                   <h3>{item.title}</h3>
-                  <p>{item.description}</p>
+                  {item.description && <p>{item.description}</p>}
                 </div>
               </article>
             ))}
@@ -318,7 +366,7 @@ export function WilPremiumCaseStudy({
                     </div>
                   )}
 
-                  <div className="wil08-related-copy">
+                  <div className="wil08-related-copy wil08b-related-copy">
                     <div>
                       <h3>
                         {projectName(item.title)}

@@ -7549,3 +7549,267 @@ html[data-theme="dark"] .wil-service-premium {
         scroll-behavior: auto !important;
     }
 }
+
+/* WIL08B — shared editorial case study presentation */
+
+.wil08-case .wil08b-editorial {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid color-mix(
+        in srgb, currentColor 14%, transparent
+    );
+}
+
+.wil08-case .wil08b-editorial-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.72fr) minmax(0, 2fr);
+    align-items: start;
+    gap: clamp(24px, 5vw, 80px);
+    padding-block: clamp(26px, 3.5vw, 48px);
+    border-bottom: 1px solid color-mix(
+        in srgb, currentColor 14%, transparent
+    );
+}
+
+.wil08-case .wil08b-editorial-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+
+.wil08-case .wil08b-editorial-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    color: #FF6900;
+    background: color-mix(in srgb, #FF6900 10%, transparent);
+    border-radius: 6px;
+}
+
+.wil08-case .wil08b-editorial-heading h3 {
+    margin: 0;
+    font-size: clamp(20px, 2vw, 27px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    color: inherit;
+}
+
+.wil08-case .wil08b-editorial-content {
+    width: 100%;
+    max-width: 80ch;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.wil08-case .wil08b-editorial-content .wil08-case-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: clamp(14px, 1.2vw, 16px);
+    line-height: 1.8;
+}
+
+.wil08-case .wil08b-editorial-content p {
+    margin: 0;
+    white-space: pre-line;
+}
+
+.wil08-case .wil08-capabilities {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.wil08-case .wil08-capability {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 76px;
+    height: auto;
+    gap: 12px;
+    padding: 18px;
+}
+
+.wil08-case .wil08-capability > svg {
+    flex-shrink: 0;
+    color: #FF6900;
+}
+
+.wil08-case .wil08-capability > div {
+    min-width: 0;
+}
+
+.wil08-case .wil08-capability h3 {
+    margin: 0;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.wil08-case .wil08-capability p {
+    margin-top: 6px;
+}
+
+.wil08-case .wil08-image-frame {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 420px;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.wil08-case .wil08-image-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.wil08-case .wil08-figure {
+    min-width: 0;
+    align-self: center;
+}
+
+.wil08-case .wil08-figure figcaption {
+    padding: 10px 12px;
+}
+
+.wil08-case .wil08-figure figcaption a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+}
+
+.wil08-case .wil08-related-grid {
+    align-items: stretch;
+}
+
+.wil08-case .wil08-related-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.wil08-case .wil08-related-image {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.wil08-case .wil08-related-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.wil08-case .wil08b-related-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.wil08-case .wil08b-related-copy h3 {
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+}
+
+.wil08-case a:focus-visible {
+    outline: 2px solid #FF6900;
+    outline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+    .wil08-case .wil08-capabilities {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wil08-case .wil08b-editorial-row {
+        grid-template-columns: minmax(150px, .75fr) minmax(0, 2fr);
+        gap: 28px;
+    }
+}
+
+@media (max-width: 640px) {
+    .wil08-case .wil08b-editorial-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding-block: 24px;
+    }
+
+    .wil08-case .wil08b-editorial-heading {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .wil08-case .wil08b-editorial-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .wil08-case .wil08b-editorial-heading h3 {
+        font-size: 21px;
+    }
+
+    .wil08-case .wil08b-editorial-content .wil08-case-prose {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .wil08-case .wil08-capabilities {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .wil08-case .wil08-capability {
+        min-height: 58px;
+        padding: 14px;
+    }
+
+    .wil08-case .wil08-image-frame {
+        max-height: 280px;
+    }
+
+    .wil08-case .wil08-related-card {
+        display: grid;
+        grid-template-columns: minmax(90px, 32%) minmax(0, 1fr);
+        align-items: center;
+    }
+
+    .wil08-case .wil08-related-card:not(:has(.wil08-related-image)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wil08-case .wil08-related-image {
+        aspect-ratio: 4 / 3;
+        height: 100%;
+        min-height: 100px;
+    }
+
+    .wil08-case .wil08b-related-copy {
+        padding: 12px;
+    }
+
+    .wil08-case .wil08b-related-copy h3 {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wil08-case *,
+    .wil08-case *::before,
+    .wil08-case *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
