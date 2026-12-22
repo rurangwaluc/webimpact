@@ -9,7 +9,7 @@ import {
   MotionConfig,
   useReducedMotion,
 } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { WorkProject } from "@/lib/cms/work";
 import { normalizeWorkProjectType } from "@/lib/work-project-types";
@@ -22,6 +22,15 @@ const categories = [
   { label: "Digital platforms", type: "SaaS Platforms" },
   { label: "Automation & AI", type: "Automation & AI" },
 ];
+
+
+function displayProjectName(title: string): string {
+  const clean = title.trim();
+  const separator = clean.indexOf(":");
+  return separator > 0
+    ? clean.slice(0, separator).trim()
+    : clean;
+}
 
 export function WilPortfolio({
   projects = [],
@@ -153,7 +162,7 @@ export function WilPortfolio({
 
                   <div className="w4-project-copy">
                     <h3>
-                      {project.title}
+                      {displayProjectName(project.title)}
                       {preview && <small className="wil-premium-demo">Demo</small>}
                     </h3>
 
@@ -168,19 +177,7 @@ export function WilPortfolio({
                   </div>
                 </Link>
 
-                {!preview &&
-                  project.live_url &&
-                  /^https?:\/\//i.test(project.live_url) && (
-                    <a
-                      className="w4-live"
-                      href={project.live_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Visit website
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  )}
+
               </motion.article>
             ))}
             </motion.div>

@@ -6854,3 +6854,129 @@ html[data-theme="dark"] .wil-service-premium {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* WIL07 — Real project portfolio presentation */
+
+.wil-animated-portfolio .wil-project-image-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #eef0f2;
+}
+
+.wil-animated-portfolio .wil-project-image-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    object-fit: cover;
+    object-position: center top;
+    transform-origin: center top;
+}
+
+.dark .wil-animated-portfolio .wil-project-image-frame {
+    background: #202328;
+}
+
+.wil-animated-portfolio .w4-project {
+    min-width: 0;
+    height: 100%;
+}
+
+.wil-animated-portfolio .w4-project-main {
+    min-width: 0;
+    height: 100%;
+}
+
+.wil-animated-portfolio .w4-project-copy {
+    position: relative;
+    min-width: 0;
+    padding-right: 32px;
+}
+
+.wil-animated-portfolio .w4-project-copy h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.wil-animated-portfolio .w4-project-copy p {
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+.wil-animated-portfolio .wil-project-arrow {
+    position: absolute;
+    right: 8px;
+    bottom: 12px;
+}
+
+@media (min-width: 701px) {
+    .wil-animated-portfolio .w4-project-main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .wil-animated-portfolio .w4-project-copy {
+        flex: 1;
+        min-height: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .wil-animated-portfolio .w4-project-copy p {
+        margin-top: auto;
+        padding-top: 6px;
+    }
+}
+
+@media (max-width: 700px) {
+    .wil-animated-portfolio .w4-project-main {
+        display: grid;
+        grid-template-columns: minmax(88px, 36%) minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+    }
+
+    .wil-animated-portfolio .wil-project-image-frame {
+        aspect-ratio: 4 / 3;
+        width: 100%;
+    }
+
+    .wil-animated-portfolio .w4-project-copy {
+        padding-right: 26px;
+        padding-block: 6px;
+    }
+
+    .wil-animated-portfolio .w4-project-copy h3 {
+        font-size: 14px;
+    }
+
+    .wil-animated-portfolio .w4-project-copy p {
+        font-size: 12px;
+    }
+
+    .wil-animated-portfolio .wil-project-arrow {
+        right: 3px;
+        bottom: 50%;
+        transform: translateY(50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wil-animated-portfolio .wil-project-image-frame img {
+        transition: none;
+        transform: none;
+    }
+}

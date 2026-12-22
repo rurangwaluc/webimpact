@@ -451,7 +451,7 @@ export default async function EditWorkProjectPage({ params }: PageProps) {
                     <img
                       src={project.cover_image_url}
                       alt={`${project.title} current preview`}
-                      className="h-[340px] w-full object-cover object-top"
+                      className="aspect-[16/10] h-auto w-full object-cover object-top"
                     />
                   </div>
                 ) : null}
@@ -463,7 +463,7 @@ export default async function EditWorkProjectPage({ params }: PageProps) {
                       Upload new project image
                     </span>
                     <span className="mt-2 max-w-sm text-xs font-semibold leading-5 text-black/50 dark:text-white/50">
-                      Leave empty to keep the current image.
+                      Leave empty to keep the current image. Portfolio cards automatically show a landscape crop from the top.
                     </span>
 
                     <input

@@ -112,13 +112,15 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="wil-art" aria-hidden="true">
-            <span className="wil-shape wil-shape-one" />
-            <span className="wil-shape wil-shape-two" />
-            <span className="wil-shape wil-shape-three" />
-            <span className="wil-pixel wil-pixel-one" />
-            <span className="wil-pixel wil-pixel-two" />
-            <span className="wil-pixel wil-pixel-three" />
+          <div className="wil-art wil-original-brand-art" aria-hidden="true">
+            <img
+              src="/brand/symbol-orange.png"
+              alt=""
+              width={150}
+              height={125}
+              className="wil-original-brand-symbol"
+              fetchPriority="high"
+            />
           </div>
         </div>
       </section>

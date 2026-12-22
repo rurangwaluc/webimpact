@@ -204,8 +204,7 @@ export function WorkProjectForm({ action }: WorkProjectFormProps) {
                     Upload project image
                   </span>
                   <span className="mt-2 max-w-sm text-xs font-semibold leading-5 text-black/50 dark:text-white/50">
-                    JPG, PNG, or WEBP. Use a full-page screenshot or strong
-                    product preview. Max 5MB.
+                    JPG, PNG or WebP, up to 5 MB. A horizontal screenshot works best. Long screenshots are automatically cropped from the top in portfolio cards.
                   </span>
                   <input
                     ref={fileInputRef}
@@ -223,7 +222,7 @@ export function WorkProjectForm({ action }: WorkProjectFormProps) {
                     <img
                       src={previewUrl}
                       alt="Selected project preview"
-                      className="h-[340px] w-full object-cover object-top"
+                      className="aspect-[16/10] h-auto w-full object-cover object-top"
                     />
 
                     <button
