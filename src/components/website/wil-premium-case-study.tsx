@@ -188,16 +188,55 @@ function CapabilityList({ items }: { items: PremiumCapability[] }) {
   );
 }
 
-function EditorialText({ content }: { content: string }) {
-  const paragraphs = content.trim().split(/\n\s*\n/).filter(Boolean);
 
-  if (paragraphs.length <= 1 || content.length <= 420) {
+function splitEditorialContent(content: string, limit = 300) {
+  const full = content.trim();
+
+  if (full.length <= limit) {
+    return { preview: full, remainder: "" };
+  }
+
+  const paragraphEnd = full.indexOf("\n\n");
+
+  if (paragraphEnd >= 100 && paragraphEnd <= limit + 80) {
+    return {
+      preview: full.slice(0, paragraphEnd),
+      remainder: full.slice(paragraphEnd),
+    };
+  }
+
+  const sentenceEnds = Array.from(
+    full.matchAll(/[.!?](?=\s|$)/g)
+  ).map(match => (match.index ?? 0) + 1);
+
+  const sentenceEnd = sentenceEnds
+    .filter(index => index >= 100 && index <= limit + 60)
+    .pop();
+
+  let boundary = sentenceEnd ?? full.lastIndexOf(" ", limit);
+
+  if (boundary < 100) {
+    const nextSpace = full.indexOf(" ", limit);
+
+    boundary = nextSpace >= 0 ? nextSpace : full.length;
+  }
+
+  return {
+    preview: full.slice(0, boundary),
+    remainder: full.slice(boundary),
+  };
+}
+
+function EditorialText({ content }: { content: string }) {
+  const { preview, remainder } = splitEditorialContent(content);
+
+  if (!remainder.trim()) {
     return <CaseText content={content} />;
   }
 
   return (
     <div className="wil08c-editorial-text">
-      <CaseText content={paragraphs[0]} />
+      <CaseText content={preview} />
 
       <details className="wil08c-read-more">
         <summary>
@@ -206,7 +245,7 @@ function EditorialText({ content }: { content: string }) {
           <span className="wil08c-chevron" aria-hidden="true" />
         </summary>
 
-        <CaseText content={paragraphs.slice(1).join("\n\n")} />
+        <CaseText content={remainder} />
       </details>
     </div>
   );
@@ -422,35 +461,7 @@ export function WilPremiumCaseStudy({
               ))}
             </div>
 
-            {imageUrl && (
-              <figure className="wil08c-detail-preview">
-                <a
-                  href={imageUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View original ${study.title} screenshot`}
-                >
-                  <img
-                    src={imageUrl}
-                    alt={`${study.title} original project screenshot`}
-                    width={720}
-                    height={540}
-                    loading="lazy"
-                  />
-                </a>
 
-                <figcaption>
-                  <a
-                    href={imageUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View original screenshot
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                </figcaption>
-              </figure>
-            )}
           </div>
         </section>
       )}
