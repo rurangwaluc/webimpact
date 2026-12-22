@@ -5,11 +5,16 @@ const fallbackAdminPath = "/admin";
 const fallbackLoginPath = "/admin/login";
 
 function getSafeNextPath(value: string | null) {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) {
-    return fallbackAdminPath;
-  }
+  const permitted = new Set([
+    "/admin",
+    "/admin/content",
+    "/admin/work",
+    "/admin/blog",
+  ]);
 
-  return value;
+  return value && permitted.has(value)
+    ? value
+    : fallbackAdminPath;
 }
 
 function redirectWithMessage(

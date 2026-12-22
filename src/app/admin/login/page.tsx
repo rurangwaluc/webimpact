@@ -35,60 +35,70 @@ export default function AdminLoginPage() {
       email: cleanEmail,
       options: {
         emailRedirectTo: getAdminRedirectUrl(),
+        shouldCreateUser: false,
       },
     });
 
     setIsSubmitting(false);
     if (error) {
       setStatus("error");
-      setMessage(error.message);
+      setMessage(
+        "Unable to send a login link. Check your authorized email and try again."
+      );
     } else {
       setStatus("success");
       setMessage(
-        "Check your email for the secure login link. After opening it, you will be sent directly to the admin panel.",
+        "Check your email for the secure login link. Open the secure link to access your workspace.",
       );
     }
   }
 
   return (
-    <main className="min-h-screen bg-white px-4 py-10 dark:bg-[#070707] sm:px-6 lg:px-8">
+    <main className="wil-admin-login min-h-screen bg-white px-4 py-10 dark:bg-[#070707] sm:px-6 lg:px-8">
       <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl items-center justify-center">
-        <div className="grid w-full max-w-5xl overflow-hidden rounded-[2.75rem] border border-black/10 bg-[#f7f7f7] shadow-2xl dark:border-white/10 dark:bg-[#111111] lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid w-full max-w-5xl overflow-hidden rounded-lg border border-black/10 bg-[#f7f7f7] shadow-2xl dark:border-white/10 dark:bg-[#111111] lg:grid-cols-[0.9fr_1.1fr]">
           <div className="hidden border-r border-black/10 p-10 dark:border-white/10 lg:block">
             <div className="relative">
               <Link
                 href="/"
-                className="text-sm font-black uppercase tracking-[0.22em] text-[#fd5b38]"
+                className="wil-admin-brand"
               >
-                WebImpact Lab
+                <img src="/brand/symbol-orange.png"
+                  width={36} height={36} alt="" />
+                <span>WebImpact Lab</span>
               </Link>
               <h1 className="mt-10 text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-black dark:text-white">
-                Owner access for serious content control.
+                Manage your website content.
               </h1>
               <p className="mt-6 text-black/60 dark:text-white/60">
-                Manage case studies, blog posts, and homepage content securely.
+                Upload projects, write articles and keep your website up to date.
               </p>
             </div>
           </div>
 
           <div className="p-6 sm:p-8 lg:p-10">
             <div className="mx-auto max-w-md">
-              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#fd5b38] text-white shadow-lg shadow-[#fd5b38]/20">
+              <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#ff6900] text-white shadow-lg shadow-[#ff6900]/20">
                 <LockKeyhole className="h-6 w-6" />
               </div>
 
-              <p className="mt-8 text-xs font-black uppercase tracking-[0.22em] text-[#fd5b38]">
-                Admin login
+              <p className="mt-8 text-xs font-black uppercase tracking-[0.22em] text-[#ff6900]">
+                Content management
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold text-black dark:text-white">
-                Sign in with your admin email
+                Sign in to your workspace
               </h2>
 
               <form onSubmit={handleLogin} className="mt-8 grid gap-4">
+                <label htmlFor="wil-admin-email">Email address</label>
                 <input
+                  id="wil-admin-email"
+                  name="email"
+                  autoComplete="email"
+                  required
                   type="email"
-                  placeholder="Email"
+                  placeholder="you@company.com"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
@@ -113,7 +123,7 @@ export default function AdminLoginPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fd5b38] px-6 py-4 text-sm font-black text-white shadow-lg shadow-[#fd5b38]/25 transition hover:-translate-y-0.5 hover:bg-[#e84a2b] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ff6900] px-6 py-4 text-sm font-black text-white shadow-lg shadow-[#ff6900]/25 transition hover:-translate-y-0.5 hover:bg-[#e85e00] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <>
@@ -129,14 +139,14 @@ export default function AdminLoginPage() {
 
               <div className="mt-6 flex flex-wrap items-center gap-4 text-sm font-black">
                 <Link
-                  href="/admin"
-                  className="inline-flex items-center gap-2 text-[#fd5b38] hover:text-[#e84a2b]"
+                  href="/admin/content"
+                  className="inline-flex items-center gap-2 text-[#ff6900] hover:text-[#e85e00]"
                 >
-                  Open admin panel <ExternalLink className="h-4 w-4" />
+                  Open content dashboard <ExternalLink className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/"
-                  className="inline-flex text-black hover:text-[#fd5b38] dark:text-white"
+                  className="inline-flex text-black hover:text-[#ff6900] dark:text-white"
                 >
                   Back to website
                 </Link>

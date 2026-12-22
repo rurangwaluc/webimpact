@@ -36,6 +36,7 @@ export function BlogPageClient({
   const [category, setCategory] = useState("All insights");
   const [sort, setSort] = useState("recent");
   const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
 
   const categories = [
     "All insights",
@@ -45,6 +46,15 @@ export function BlogPageClient({
   const filtered = posts
     .filter(post => category === "All insights" || category === post.category)
     .filter(post => sort !== "featured" || post.is_featured)
+    .filter(post => {
+      const query = search.trim().toLowerCase();
+
+      return !query || [
+        post.title,
+        post.excerpt,
+        post.category
+      ].join(" ").toLowerCase().includes(query);
+    })
     .sort((a, b) => sort === "long"
       ? b.reading_time_minutes - a.reading_time_minutes
       : Date.parse(b.published_at || b.created_at) -
@@ -63,10 +73,10 @@ export function BlogPageClient({
         <div className="wil-site-container wil-final-editorial-grid">
           <div>
             <span className="wil-final-eyebrow">Insights</span>
-            <h1>Ideas and practical guides for business technology</h1>
+            <h1>Practical insights for better business.</h1>
             <p>
-              Actionable insights on inventory, online commerce,
-              automation and more — from our team at WebImpact Lab.
+              Explore practical ideas on business systems, digital commerce,
+              technology decisions and improving everyday operations.
             </p>
             {isAdmin && <Link href="/admin/blog/new">Add article →</Link>}
           </div>
@@ -81,6 +91,20 @@ export function BlogPageClient({
       </section>
 
       <section className="wil-site-container wil-final-section" id="insights-results">
+        <div className="wil-f-insights-search">
+          <label htmlFor="wil-f-search">Search insights</label>
+          <input
+            id="wil-f-search"
+            type="search"
+            value={search}
+            placeholder="Search articles..."
+            onChange={event => {
+              setSearch(event.target.value);
+              setPage(1);
+            }}
+          />
+        </div>
+
         <div className="wil-final-insights-toolbar">
           <WilCategoryNavigation
             items={categories.map(item => ({
@@ -147,7 +171,7 @@ export function BlogPageClient({
         </div>
 
         {!visible.length && (
-          <p className="wil-final-empty">No articles published in this category yet.</p>
+          <p className="wil-final-empty" role="status">No articles match your selection.</p>
         )}
 
         {pages > 1 && (
@@ -158,7 +182,29 @@ export function BlogPageClient({
               onClick={() => setPage(current - 1)}
             >‹</button>
 
-            <span>Page {current} of {pages}</span>
+            <div className="wil-f-page-numbers">
+              {Array.from({ length: pages }, (_, index) => index + 1)
+                .filter(number =>
+                  number === 1 ||
+                  number === pages ||
+                  Math.abs(number - current) <= 1
+                )
+                .map((number, index, numbers) => (
+                  <span key={number}>
+                    {index > 0 && number - numbers[index - 1] > 1 && (
+                      <span aria-hidden="true">…</span>
+                    )}
+                    <button
+                      type="button"
+                      aria-label={`Page ${number}`}
+                      aria-current={current === number ? "page" : undefined}
+                      onClick={() => setPage(number)}
+                    >
+                      {number}
+                    </button>
+                  </span>
+                ))}
+            </div>
 
             <button
               disabled={current === pages}

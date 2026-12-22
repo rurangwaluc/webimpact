@@ -1,3 +1,4 @@
+import { validateContentImage } from "@/lib/cms/validate-content-image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -15,17 +16,17 @@ import {
   Target,
   UploadCloud,
 } from "lucide-react";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { requireContentAccess, requireContentOwner } from "@/lib/cms/content-access";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { PremiumSelect } from "@/components/ui/premium-select";
 import { BlogCoverUploadField } from "@/components/admin/blog-cover-upload-field";
 
 const inputClass =
-  "w-full rounded-2xl border border-black/10 bg-black/[0.025] px-4 py-[0.95rem] text-sm font-bold text-black/78 outline-none transition placeholder:text-black/35 focus:border-[#fd5b38]/55 focus:bg-white focus:shadow-[0_0_0_4px_rgb(253_91_56_/_0.12)] dark:border-white/10 dark:bg-white/[0.04] dark:text-white/78 dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]";
+  "w-full rounded-2xl border border-black/10 bg-black/[0.025] px-4 py-[0.95rem] text-sm font-bold text-black/78 outline-none transition placeholder:text-black/35 focus:border-[#ff6900]/55 focus:bg-white focus:shadow-[0_0_0_4px_rgb(255_105_0_/_0.12)] dark:border-white/10 dark:bg-white/[0.04] dark:text-white/78 dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]";
 
 const textareaClass =
-  "min-h-[190px] w-full resize-none rounded-[1.75rem] border border-black/10 bg-black/[0.025] px-5 py-4 text-sm font-bold leading-7 text-black/78 outline-none transition placeholder:text-black/35 focus:border-[#fd5b38]/55 focus:bg-white focus:shadow-[0_0_0_4px_rgb(253_91_56_/_0.12)] dark:border-white/10 dark:bg-white/[0.04] dark:text-white/78 dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]";
+  "min-h-[190px] w-full resize-none rounded-md border border-black/10 bg-black/[0.025] px-5 py-4 text-sm font-bold leading-7 text-black/78 outline-none transition placeholder:text-black/35 focus:border-[#ff6900]/55 focus:bg-white focus:shadow-[0_0_0_4px_rgb(255_105_0_/_0.12)] dark:border-white/10 dark:bg-white/[0.04] dark:text-white/78 dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]";
 
 const categoryOptions = [
   {
@@ -170,7 +171,7 @@ async function uploadBlogImage(file: File, pathPrefix: string) {
     throw new Error("Each blog image must be 8MB or smaller.");
   }
 
-  const extension = getImageExtension(file.type);
+  const extension = await validateContentImage(file, 8 * 1024 * 1024);
   const filePath = `${pathPrefix}-${crypto.randomUUID()}.${extension}`;
 
   const { error: uploadError } = await supabaseAdmin.storage
@@ -193,25 +194,7 @@ async function uploadBlogImage(file: File, pathPrefix: string) {
 }
 
 async function requireAdmin() {
-  const supabase = await createSupabaseServerClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user?.email) {
-    redirect("/admin/login");
-  }
-
-  const adminEmail = process.env.ADMIN_EMAIL;
-
-  if (!adminEmail) {
-    throw new Error("Missing ADMIN_EMAIL in environment variables.");
-  }
-
-  if (user.email.toLowerCase() !== adminEmail.toLowerCase()) {
-    redirect("/");
-  }
+  return requireContentAccess();
 }
 
 export default async function NewBlogPostPage() {
@@ -317,24 +300,24 @@ export default async function NewBlogPostPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
+    <main className="wil-admin-screen min-h-screen overflow-x-hidden bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
       <div className="mx-auto max-w-7xl">
         <form
           action={createBlogPost}
-          className="relative rounded-[2.75rem] border border-black/10 bg-[#f7f7f7] shadow-2xl shadow-black/[0.06] dark:border-white/10 dark:bg-[#111111]"
+          className="relative rounded-lg border border-black/10 bg-[#f7f7f7] shadow-sm shadow-black/[0.06] dark:border-white/10 dark:bg-[#111111]"
         >
-          <div className="pointer-events-none absolute right-[-140px] top-[-140px] h-96 w-96 rounded-full bg-[#fd5b38]/20 blur-3xl" />
+          <div className="pointer-events-none absolute right-[-140px] top-[-140px] h-96 w-96 rounded-full bg-[#ff6900]/20 blur-3xl" />
 
           <div className="relative border-b border-black/10 p-6 dark:border-white/10 sm:p-8 lg:p-10">
             <Link
               href="/admin/blog"
-              className="inline-flex items-center gap-2 text-sm font-black text-[#fd5b38] transition hover:gap-3"
+              className="inline-flex items-center gap-2 text-sm font-black text-[#ff6900] transition hover:gap-3"
             >
               <ArrowRight className="h-4 w-4 rotate-180" />
               Back to blog manager
             </Link>
 
-            <p className="mt-8 text-xs font-black uppercase tracking-[0.22em] text-[#fd5b38]">
+            <p className="mt-8 text-xs font-black uppercase tracking-[0.22em] text-[#ff6900]">
               Add blog post
             </p>
 
@@ -477,7 +460,7 @@ Give practical steps.
 ## Final advice
 
 Connect the article to WebImpact Lab services.`}
-                    className="min-h-[620px] w-full resize-none rounded-[1.75rem] border border-black/10 bg-black/[0.025] px-5 py-4 text-sm font-bold leading-7 text-black/78 outline-none transition placeholder:text-black/35 focus:border-[#fd5b38]/55 focus:bg-white focus:shadow-[0_0_0_4px_rgb(253_91_56_/_0.12)] dark:border-white/10 dark:bg-white/[0.04] dark:text-white/78 dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]"
+                    className="min-h-[620px] w-full resize-none rounded-md border border-black/10 bg-black/[0.025] px-5 py-4 text-sm font-bold leading-7 text-black/78 outline-none transition placeholder:text-black/35 focus:border-[#ff6900]/55 focus:bg-white focus:shadow-[0_0_0_4px_rgb(255_105_0_/_0.12)] dark:border-white/10 dark:bg-white/[0.04] dark:text-white/78 dark:placeholder:text-white/35 dark:focus:bg-white/[0.06]"
                   />
                 </Field>
               </SectionCard>
@@ -492,8 +475,8 @@ Connect the article to WebImpact Lab services.`}
                 </Field>
 
                 <Field label="Images inside the article">
-                  <label className="group flex cursor-pointer flex-col items-center justify-center rounded-[1.75rem] border border-dashed border-black/15 bg-black/[0.025] px-5 py-8 text-center transition hover:border-[#fd5b38]/50 hover:bg-[#fd5b38]/10 dark:border-white/15 dark:bg-white/[0.04] dark:hover:border-[#fd5b38]/50">
-                    <UploadCloud className="h-8 w-8 text-[#fd5b38]" />
+                  <label className="group flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-black/15 bg-black/[0.025] px-5 py-8 text-center transition hover:border-[#ff6900]/50 hover:bg-[#ff6900]/10 dark:border-white/15 dark:bg-white/[0.04] dark:hover:border-[#ff6900]/50">
+                    <UploadCloud className="h-8 w-8 text-[#ff6900]" />
                     <span className="mt-4 text-sm font-black text-black dark:text-white">
                       Upload supporting article images
                     </span>
@@ -566,7 +549,7 @@ Connect the article to WebImpact Lab services.`}
 
             <aside className="lg:sticky lg:top-28 lg:self-start">
               <div className="rounded-[2.25rem] border border-black/10 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-[#070707] sm:p-6">
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#fd5b38] text-white">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#ff6900] text-white">
                   <Save className="h-5 w-5" />
                 </div>
 
@@ -608,12 +591,12 @@ Connect the article to WebImpact Lab services.`}
                 <SubmitButton
                   label="Save blog post"
                   loadingLabel="Saving post..."
-                  className="mt-6 w-full shadow-lg shadow-[#fd5b38]/25"
+                  className="mt-6 w-full shadow-lg shadow-[#ff6900]/25"
                 />
 
-                <div className="mt-6 rounded-[1.75rem] border border-[#fd5b38]/20 bg-[#fd5b38]/10 p-5">
+                <div className="mt-6 rounded-md border border-[#ff6900]/20 bg-[#ff6900]/10 p-5">
                   <div className="flex gap-3">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#fd5b38]" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#ff6900]" />
                     <p className="text-sm font-bold leading-6 text-black/65 dark:text-white/65">
                       Strong blog posts should answer a real search question,
                       link to a service, link to proof, and end with a clear
@@ -624,14 +607,14 @@ Connect the article to WebImpact Lab services.`}
 
                 <Link
                   href="/blog"
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-black text-black transition hover:text-[#fd5b38] dark:text-white"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-black text-black transition hover:text-[#ff6900] dark:text-white"
                 >
                   <Link2 className="h-4 w-4" />
                   View public Blog page
                 </Link>
               </div>
 
-              <div className="mt-5 rounded-[2rem] border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#070707]">
+              <div className="mt-5 rounded-lg border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#070707]">
                 <div className="grid h-11 w-11 place-items-center rounded-2xl bg-black text-white dark:bg-white dark:text-black">
                   <Search className="h-5 w-5" />
                 </div>
@@ -670,7 +653,7 @@ function SectionCard({
   return (
     <section className="rounded-[2.25rem] border border-black/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#070707] sm:p-6">
       <div className="flex items-start gap-4">
-        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#fd5b38] text-white">
+        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#ff6900] text-white">
           <Icon className="h-5 w-5" />
         </div>
 
@@ -703,7 +686,7 @@ function Field({
     <label className="grid gap-2">
       <span className="text-sm font-black text-black dark:text-white">
         {label}
-        {required ? <span className="text-[#fd5b38]"> *</span> : null}
+        {required ? <span className="text-[#ff6900]"> *</span> : null}
       </span>
       {children}
     </label>

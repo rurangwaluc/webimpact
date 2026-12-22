@@ -1,7 +1,8 @@
+import { validateContentImage } from "@/lib/cms/validate-content-image";
 import { cleanLongText, cleanSlug, cleanText } from "@/lib/text-cleaning";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { requireContentAccess, requireContentOwner } from "@/lib/cms/content-access";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { WorkProjectForm } from "@/components/admin/work-project-form";
 import { normalizeWorkProjectType } from "@/lib/work-project-types";
@@ -11,23 +12,7 @@ function clean(value: FormDataEntryValue | null) {
 }
 
 async function ensureAdmin() {
-  const supabase = await createSupabaseServerClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user?.email) redirect("/admin/login");
-
-  const adminEmail = process.env.ADMIN_EMAIL;
-
-  if (!adminEmail) {
-    throw new Error("Missing ADMIN_EMAIL.");
-  }
-
-  if (user.email.toLowerCase() !== adminEmail.toLowerCase()) {
-    redirect("/");
-  }
+  return requireContentAccess();
 }
 
 async function uploadCoverImage(file: File, slug: string) {
@@ -43,7 +28,7 @@ async function uploadCoverImage(file: File, slug: string) {
     throw new Error("Image is too large. Please upload an image under 5MB.");
   }
 
-  const extension = file.name.split(".").pop() || "webp";
+  const extension = await validateContentImage(file, 5 * 1024 * 1024);
   const filePath = `${slug}-${Date.now()}.${extension}`;
 
   const { error } = await supabaseAdmin.storage
@@ -133,7 +118,7 @@ export default async function NewWorkProjectPage() {
   await ensureAdmin();
 
   return (
-    <main className="min-h-screen bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
+    <main className="wil-admin-screen min-h-screen bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
       <div className="mx-auto max-w-7xl">
         <WorkProjectForm action={createProject} />
       </div>

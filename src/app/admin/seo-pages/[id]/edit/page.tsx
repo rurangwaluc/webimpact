@@ -177,7 +177,7 @@ export default async function EditSeoPage({ params }: PageProps) {
   const score = getSeoScore(page);
 
   return (
-    <main className="min-h-screen bg-[#f6f6f7] px-4 py-6 dark:bg-[#070707] sm:px-6 lg:px-8">
+    <main className="wil-admin-screen min-h-screen bg-[#f6f6f7] px-4 py-6 dark:bg-[#070707] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link

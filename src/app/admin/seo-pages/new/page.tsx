@@ -98,7 +98,7 @@ export default function NewSeoPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f6f7] px-4 py-6 dark:bg-[#070707] sm:px-6 lg:px-8">
+    <main className="wil-admin-screen min-h-screen bg-[#f6f6f7] px-4 py-6 dark:bg-[#070707] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <Link
           href="/admin/seo-pages"

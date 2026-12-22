@@ -7,14 +7,14 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { BlogPageClient } from "@/components/blog/blog-page-client";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Insights",
   description:
     "Practical software, web development, business systems, dashboards, automation, and SaaS insights for businesses in Rwanda and East Africa.",
   alternates: {
     canonical: "/blog",
   },
   openGraph: {
-    title: "Blog | WebImpact Lab",
+    title: "Insights | WebImpact Lab",
     description:
       "Practical articles about software, websites, dashboards, business systems, automation, and SaaS development.",
     url: "https://www.webimpactlab.com/blog",
@@ -43,7 +43,7 @@ export default async function BlogPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "Blog",
-          name: "WebImpact Lab Blog",
+          name: "WebImpact Lab Insights",
           url: "https://www.webimpactlab.com/blog",
           description:
             "Software, web development, business systems, automation, dashboards, and SaaS insights for businesses.",

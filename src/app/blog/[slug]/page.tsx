@@ -1,3 +1,4 @@
+import { isLocalCmsPreview } from "@/lib/supabase/admin";
 import { demoArticles } from "@/lib/website/demo-articles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -60,7 +61,9 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const demo = demoArticles().find(item=>item.slug===slug);
+  const demo = isLocalCmsPreview()
+    ? demoArticles().find(item => item.slug === slug)
+    : undefined;
   if(demo)return {title:demo.title+" (Demo)",robots:{index:false,follow:false}};
   const post = await getPublishedBlogPostBySlug(slug);
 
@@ -162,7 +165,9 @@ function getText(formData: FormData, key: string) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const demo = demoArticles().find(item=>item.slug===slug);
+  const demo = isLocalCmsPreview()
+    ? demoArticles().find(item => item.slug === slug)
+    : undefined;
 
   if (demo) {
     const related = demoArticles().filter(item => item.slug !== slug);

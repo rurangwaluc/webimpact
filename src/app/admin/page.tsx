@@ -1,3 +1,4 @@
+import { getContentAccess } from "@/lib/cms/content-access";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -26,6 +27,12 @@ async function signOut() {
 }
 
 export default async function AdminDashboardPage() {
+  const contentAccess = await getContentAccess();
+
+  if (contentAccess?.role === "editor") {
+    redirect("/admin/content");
+  }
+
   const supabase = await createSupabaseServerClient();
 
   const {
@@ -155,7 +162,7 @@ export default async function AdminDashboardPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
+    <main className="wil-admin-screen min-h-screen bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
       <div className="mx-auto max-w-7xl">
         <div className="relative overflow-hidden rounded-[2.75rem] border border-black/10 bg-[#f7f7f7] shadow-2xl shadow-black/[0.06] dark:border-white/10 dark:bg-[#111111]">
           <div className="pointer-events-none absolute right-[-140px] top-[-140px] h-96 w-96 rounded-full bg-[#fd5b38]/20 blur-3xl" />

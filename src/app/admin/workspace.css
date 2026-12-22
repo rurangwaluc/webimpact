@@ -1,0 +1,146 @@
+.wil-admin-workspace {
+  --admin-orange: #ff6900;
+  --admin-bg: #f4f5f6;
+  --admin-surface: #fff;
+  --admin-text: #15171b;
+  --admin-muted: #59616c;
+  --admin-border: #dce0e4;
+  min-width: 0;
+  color: var(--admin-text);
+  background: var(--admin-bg);
+}
+
+.dark .wil-admin-workspace {
+  --admin-bg: #15171b;
+  --admin-surface: #202328;
+  --admin-text: #f7f8f9;
+  --admin-muted: #b6bdc6;
+  --admin-border: #393e45;
+}
+
+.wil-admin-workspace .wil-admin-screen,
+.wil-admin-workspace .wil-admin-login,
+.wil-admin-workspace .wil-cms {
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  min-width: 0;
+  min-height: 65vh;
+}
+
+.wil-admin-workspace .wil-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--admin-text);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.wil-admin-brand img {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.wil-admin-workspace :is(input,textarea,select) {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.wil-admin-workspace :is(input,textarea,select):not(
+  [type="checkbox"], [type="radio"], [type="hidden"]
+) {
+  background: var(--admin-surface);
+  color: var(--admin-text);
+  border-color: var(--admin-border);
+  border-radius: 6px;
+}
+
+.wil-admin-workspace :is(button,a,input,textarea,select):focus-visible {
+  outline: 2px solid var(--admin-orange);
+  outline-offset: 3px;
+}
+
+.wil-admin-workspace :is(button,input,select) {
+  min-height: 42px;
+}
+
+.wil-admin-workspace input[type="checkbox"],
+.wil-admin-workspace input[type="radio"],
+.wil-admin-workspace input[type="hidden"] {
+  min-height: 0;
+}
+
+.wil-admin-workspace img {
+  max-width: 100%;
+}
+
+.wil-admin-workspace .wil-cms-header {
+  padding-block: 28px;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.wil-admin-workspace .wil-cms-panel {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.wil-admin-workspace .wil-cms-guide {
+  border-color: var(--admin-border);
+  background: var(--admin-surface);
+}
+
+.wil-admin-workspace .wil-cms-primary {
+  background: var(--admin-orange);
+  color: #15171b;
+}
+
+.wil-admin-workspace .wil-cms-secondary {
+  border: 1px solid var(--admin-border);
+  background: var(--admin-surface);
+  color: var(--admin-text);
+}
+
+.wil-admin-workspace .wil-admin-login label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  .wil-admin-workspace .wil-cms-header {
+    display: grid;
+    gap: 16px;
+  }
+
+  .wil-admin-workspace .wil-cms-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .wil-admin-workspace .wil-cms-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wil-admin-workspace .wil-cms-panel {
+    min-width: 0;
+  }
+
+  .wil-admin-workspace .wil-admin-login input,
+  .wil-admin-workspace textarea,
+  .wil-admin-workspace select {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wil-admin-workspace *,
+  .wil-admin-workspace *::before,
+  .wil-admin-workspace *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
