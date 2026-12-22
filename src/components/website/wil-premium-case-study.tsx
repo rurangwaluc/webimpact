@@ -98,6 +98,120 @@ function CaseText({ content }: { content: string }) {
   );
 }
 
+
+type PremiumCapability = {
+  title: string;
+  description: string;
+};
+
+function groupCapabilities(items: PremiumCapability[]) {
+  const groups = [
+    {
+      title: "Sales & inventory",
+      icon: Layers,
+      items: [] as PremiumCapability[],
+    },
+    {
+      title: "Customer & payments",
+      icon: Target,
+      items: [] as PremiumCapability[],
+    },
+    {
+      title: "Operations & reporting",
+      icon: ChartNoAxesColumnIncreasing,
+      items: [] as PremiumCapability[],
+    },
+  ];
+
+  for (const item of items) {
+    const title = item.title.toLowerCase();
+
+    if (/customer|payment|credit|checkout|client|whatsapp|contact|supplier bill|invoice|refund/.test(title)) {
+      groups[1].items.push(item);
+    } else if (/sales|inventory|stock|product|catalog|point of sale|\bpos\b|order/.test(title)) {
+      groups[0].items.push(item);
+    } else {
+      groups[2].items.push(item);
+    }
+  }
+
+  return groups.filter(group => group.items.length > 0);
+}
+
+function groupGeneralCapabilities(items: PremiumCapability[]) {
+  const groups = [
+    {
+      title: "Core functionality",
+      icon: Layers,
+      items: [] as PremiumCapability[],
+    },
+    {
+      title: "User experience",
+      icon: Target,
+      items: [] as PremiumCapability[],
+    },
+    {
+      title: "Management & technology",
+      icon: ChartNoAxesColumnIncreasing,
+      items: [] as PremiumCapability[],
+    },
+  ];
+
+  for (const item of items) {
+    const title = item.title.toLowerCase();
+
+    if (/user|customer|client|navigation|responsive|accessibility|search|contact|interface|design|mobile/.test(title)) {
+      groups[1].items.push(item);
+    } else if (/management|dashboard|report|analytics|security|integration|automation|performance|admin|workflow|publishing|access control/.test(title)) {
+      groups[2].items.push(item);
+    } else {
+      groups[0].items.push(item);
+    }
+  }
+
+  return groups.filter(group => group.items.length > 0);
+}
+
+function CapabilityList({ items }: { items: PremiumCapability[] }) {
+  return (
+    <ul className="wil08c-capability-list">
+      {items.map((item, index) => (
+        <li key={`${item.title}-${index}`}>
+          <CheckCircle2 size={16} aria-hidden="true" />
+          <div>
+            <strong>{item.title}</strong>
+            {item.description && <p>{item.description}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function EditorialText({ content }: { content: string }) {
+  const paragraphs = content.trim().split(/\n\s*\n/).filter(Boolean);
+
+  if (paragraphs.length <= 1 || content.length <= 420) {
+    return <CaseText content={content} />;
+  }
+
+  return (
+    <div className="wil08c-editorial-text">
+      <CaseText content={paragraphs[0]} />
+
+      <details className="wil08c-read-more">
+        <summary>
+          <span className="wil08c-label-more">Read more</span>
+          <span className="wil08c-label-less">Read less</span>
+          <span className="wil08c-chevron" aria-hidden="true" />
+        </summary>
+
+        <CaseText content={paragraphs.slice(1).join("\n\n")} />
+      </details>
+    </div>
+  );
+}
+
 export function WilPremiumCaseStudy({
   project,
   study,
@@ -132,9 +246,19 @@ export function WilPremiumCaseStudy({
       .map(title => ({ title, description: "" })),
   ];
 
+
+  const isBusinessProject =
+    /business system|saas|e-commerce|inventory|retail/i.test(
+      `${study.category} ${project.project_type || ""}`
+    );
+
+  const capabilityGroups = isBusinessProject
+    ? groupCapabilities(capabilities)
+    : groupGeneralCapabilities(capabilities);
+
   const sections = [
     {
-      title: "The problem",
+      title: "The challenge",
       icon: Target,
       content: study.challenge,
     },
@@ -151,7 +275,7 @@ export function WilPremiumCaseStudy({
   ].filter(section => section.content?.trim());
 
   return (
-    <main className="wil-site wil08-case">
+    <main className="wil-site wil08-case wil08c-final">
       <section className="wil08-hero">
         <div className="wil-site-container">
           <nav className="wil08-breadcrumb" aria-label="Breadcrumb">
@@ -281,37 +405,82 @@ export function WilPremiumCaseStudy({
           <h2>Project overview</h2>
 
 
-          <div className="wil08b-editorial">
-            {sections.map(({ title, content, icon: Icon }) => (
-              <article className="wil08b-editorial-row" key={title}>
-                <header className="wil08b-editorial-heading">
-                  <span className="wil08b-editorial-icon">
-                    <Icon size={22} aria-hidden="true" />
-                  </span>
-                  <h3>{title}</h3>
-                </header>
 
-                <div className="wil08b-editorial-content">
-                  <CaseText content={content} />
-                </div>
-              </article>
-            ))}
+          <div className="wil08c-overview-layout">
+            <div className="wil08c-overview-copy">
+              {sections.map(({ title, content, icon: Icon }) => (
+                <article className="wil08c-overview-row" key={title}>
+                  <header>
+                    <span className="wil08c-section-icon">
+                      <Icon size={21} aria-hidden="true" />
+                    </span>
+                    <h3>{title}</h3>
+                  </header>
+
+                  <EditorialText content={content} />
+                </article>
+              ))}
+            </div>
+
+            {imageUrl && (
+              <figure className="wil08c-detail-preview">
+                <a
+                  href={imageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View original ${study.title} screenshot`}
+                >
+                  <img
+                    src={imageUrl}
+                    alt={`${study.title} original project screenshot`}
+                    width={720}
+                    height={540}
+                    loading="lazy"
+                  />
+                </a>
+
+                <figcaption>
+                  <a
+                    href={imageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View original screenshot
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </figcaption>
+              </figure>
+            )}
           </div>
         </section>
       )}
 
-      {capabilities.length > 0 && (
-        <section className="wil-site-container wil08-section">
+
+      {capabilityGroups.length > 0 && (
+        <section className="wil-site-container wil08-section wil08c-capabilities-section">
           <h2>Key capabilities</h2>
 
-          <div className="wil08-capabilities">
-            {capabilities.map((item, index) => (
-              <article className="wil08-panel wil08-capability" key={`${item.title}-${index}`}>
-                <CheckCircle2 size={20} aria-hidden="true" />
-                <div>
-                  <h3>{item.title}</h3>
-                  {item.description && <p>{item.description}</p>}
+          <div className="wil08c-group-grid">
+            {capabilityGroups.map(({ title, items, icon: Icon }) => (
+              <article className="wil08c-group-card" key={title}>
+                <div className="wil08c-group-desktop">
+                  <h3>
+                    <Icon size={20} aria-hidden="true" />
+                    {title}
+                  </h3>
+
+                  <CapabilityList items={items} />
                 </div>
+
+                <details className="wil08c-group-mobile">
+                  <summary>
+                    <Icon size={20} aria-hidden="true" />
+                    <span>{title}</span>
+                    <span className="wil08c-chevron" aria-hidden="true" />
+                  </summary>
+
+                  <CapabilityList items={items} />
+                </details>
               </article>
             ))}
           </div>

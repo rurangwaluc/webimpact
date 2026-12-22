@@ -7813,3 +7813,688 @@ html[data-theme="dark"] .wil-service-premium {
         scroll-behavior: auto !important;
     }
 }
+
+/* WIL08C — approved final premium case study template */
+
+.wil08c-final {
+    --wil08c-accent: #ff6900;
+    --wil08c-line: color-mix(in srgb, currentColor 15%, transparent);
+    --wil08c-surface: color-mix(in srgb, currentColor 3%, transparent);
+    --wil08c-soft-orange: color-mix(in srgb, #ff6900 13%, transparent);
+}
+
+.wil08c-final .wil08-hero {
+    padding-block: 0;
+}
+
+.wil08c-final .wil08-breadcrumb {
+    padding-block: 20px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.wil08c-final .wil08-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 76px);
+    min-height: 0;
+    padding-block: clamp(20px, 3vw, 42px);
+}
+
+.wil08c-final .wil08-no-image {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.wil08c-final .wil08-intro {
+    min-width: 0;
+}
+
+.wil08c-final .wil08-eyebrow {
+    margin-bottom: 14px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .045em;
+}
+
+.wil08c-final .wil08-intro h1 {
+    margin-bottom: 18px;
+    font-size: clamp(42px, 4.8vw, 72px);
+    line-height: 1.04;
+    font-weight: 750;
+    letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+}
+
+.wil08c-final .wil08-introduction {
+    max-width: 62ch;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.wil08c-final .wil08-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.wil08c-final .wil08-primary,
+.wil08c-final .wil08-secondary {
+    min-height: 46px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 5px;
+}
+
+.wil08c-final .wil08-primary {
+    color: #17191d;
+    background: #ff6900;
+}
+
+.wil08c-final .wil08-figure {
+    margin: 0;
+    width: 100%;
+    padding: 7px;
+    border: 1px solid var(--wil08c-line);
+    border-radius: 8px;
+    background: var(--wil08c-surface);
+    box-shadow: 0 12px 36px rgb(0 0 0 / 7%);
+}
+
+.wil08c-final .wil08-image-frame {
+    aspect-ratio: 16 / 10;
+    max-height: none;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.wil08c-final .wil08-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.wil08c-final .wil08-figure figcaption {
+    padding: 5px 5px 0;
+    font-size: 12px;
+}
+
+.wil08c-final .wil08-figure figcaption a {
+    min-height: 32px;
+}
+
+.wil08c-final .wil08-project-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 10px;
+    padding-block: 20px;
+    border-top: 1px solid var(--wil08c-line);
+}
+
+.wil08c-final .wil08-project-info > div {
+    min-width: 150px;
+    flex: 1;
+}
+
+.wil08c-final .wil08-project-info > div + div {
+    border-inline-start: 1px solid var(--wil08c-line);
+    padding-inline-start: 24px;
+}
+
+.wil08c-final .wil08-project-info dt {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.wil08c-final .wil08-project-info dd {
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.wil08c-final .wil08-section {
+    padding-block: clamp(28px, 3.2vw, 46px);
+}
+
+.wil08c-final .wil08-section h2 {
+    font-size: clamp(26px, 2.6vw, 36px);
+    font-weight: 750;
+    letter-spacing: -.04em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.wil08c-overview-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, .43fr);
+    gap: clamp(24px, 3vw, 44px);
+    align-items: center;
+    border-top: 1px solid var(--wil08c-line);
+}
+
+.wil08c-overview-layout:not(:has(.wil08c-detail-preview)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.wil08c-overview-copy {
+    min-width: 0;
+}
+
+.wil08c-overview-row {
+    display: grid;
+    grid-template-columns: minmax(140px, .65fr) minmax(0, 1.35fr);
+    align-items: start;
+    gap: 20px;
+    padding-block: 23px;
+    border-bottom: 1px solid var(--wil08c-line);
+}
+
+.wil08c-overview-row header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.wil08c-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 5px;
+    background: var(--wil08c-soft-orange);
+    color: var(--wil08c-accent);
+}
+
+.wil08c-overview-row h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+}
+
+.wil08c-final .wil08-case-prose {
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.wil08c-final .wil08-case-prose p {
+    margin: 0 0 10px;
+    white-space: pre-line;
+}
+
+.wil08c-final .wil08-case-prose p:last-child {
+    margin-bottom: 0;
+}
+
+.wil08c-read-more {
+    margin-top: 8px;
+}
+
+.wil08c-read-more summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.wil08c-read-more summary::-webkit-details-marker,
+.wil08c-group-mobile summary::-webkit-details-marker {
+    display: none;
+}
+
+.wil08c-label-less,
+.wil08c-read-more[open] .wil08c-label-more {
+    display: none;
+}
+
+.wil08c-read-more[open] .wil08c-label-less {
+    display: inline;
+}
+
+.wil08c-chevron {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 180ms ease;
+    flex-shrink: 0;
+}
+
+details[open] > summary .wil08c-chevron {
+    transform: rotate(225deg);
+}
+
+.wil08c-read-more > .wil08-case-prose {
+    margin-top: 10px;
+}
+
+.wil08c-detail-preview {
+    position: sticky;
+    top: 100px;
+    min-width: 0;
+    margin: 0;
+}
+
+.wil08c-detail-preview > a {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--wil08c-line);
+    border-radius: 6px;
+    background: var(--wil08c-surface);
+    cursor: zoom-in;
+}
+
+.wil08c-detail-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right top;
+}
+
+.wil08c-detail-preview figcaption a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    font-size: 12px;
+}
+
+.wil08c-final .wil08c-capabilities-section {
+    padding-top: 8px;
+}
+
+.wil08c-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    align-items: stretch;
+}
+
+.wil08c-group-card {
+    border: 1px solid var(--wil08c-line);
+    border-radius: 6px;
+    background: var(--wil08c-surface);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.wil08c-group-desktop {
+    padding: 20px;
+}
+
+.wil08c-group-desktop h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 17px;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.wil08c-group-desktop h3 svg,
+.wil08c-group-mobile summary > svg {
+    color: var(--wil08c-accent);
+    flex-shrink: 0;
+}
+
+.wil08c-capability-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.wil08c-capability-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.5;
+    min-width: 0;
+}
+
+.wil08c-capability-list li > svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--wil08c-accent);
+}
+
+.wil08c-capability-list strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.wil08c-capability-list p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.wil08c-group-mobile {
+    display: none;
+}
+
+.wil08c-final .wil08-service-grid {
+    gap: 12px;
+}
+
+.wil08c-final .wil08-service-link {
+    min-height: 56px;
+    border: 1px solid var(--wil08c-line);
+    border-radius: 5px;
+}
+
+.wil08c-final .wil08-related-grid {
+    gap: 18px;
+}
+
+.wil08c-final .wil08-related-card {
+    border: 1px solid var(--wil08c-line);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.wil08c-final .wil08-related-image {
+    aspect-ratio: 16 / 8;
+}
+
+.wil08c-final .wil08-related-image img {
+    object-fit: cover;
+    object-position: center top;
+}
+
+.wil08c-final .wil08-related-copy {
+    padding: 16px;
+    min-height: 72px;
+}
+
+.wil08c-final .wil08-related-copy h3 {
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.wil08c-final .wil08-related-copy p {
+    font-size: 12px;
+}
+
+.wil08c-final .wil08-back {
+    min-height: 44px;
+    margin-top: 14px;
+}
+
+.wil08c-final .wil08-cta {
+    background: #17191d;
+    color: #fff;
+    padding-block: 34px;
+}
+
+.wil08c-final .wil08-cta h2 {
+    margin: 0 0 9px;
+    font-size: clamp(25px, 2.6vw, 36px);
+    letter-spacing: -.04em;
+}
+
+.wil08c-final .wil08-cta p {
+    margin: 0;
+    color: #d3d5da;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.wil08c-final a:focus-visible,
+.wil08c-final summary:focus-visible {
+    outline: 2px solid #ff6900;
+    outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .wil08c-final .wil08-related-card:hover {
+        border-color: #ff6900;
+        transform: translateY(-3px);
+    }
+}
+
+@media (max-width: 1050px) {
+    .wil08c-overview-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wil08c-detail-preview {
+        display: none;
+    }
+
+    .wil08c-overview-row {
+        grid-template-columns: minmax(150px, .6fr) minmax(0, 1.4fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .wil08c-final .wil08-breadcrumb {
+        padding-block: 14px;
+        font-size: 12px;
+    }
+
+    .wil08c-final .wil08-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding-block: 18px;
+    }
+
+    .wil08c-final .wil08-intro h1 {
+        font-size: clamp(36px, 9vw, 48px);
+        margin-bottom: 12px;
+    }
+
+    .wil08c-final .wil08-introduction {
+        font-size: 15px;
+        line-height: 1.65;
+        margin-bottom: 18px;
+    }
+
+    .wil08c-final .wil08-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .wil08c-final .wil08-actions > :only-child {
+        grid-column: 1 / -1;
+    }
+
+    .wil08c-final .wil08-primary,
+    .wil08c-final .wil08-secondary {
+        justify-content: center;
+        text-align: center;
+        min-height: 44px;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .wil08c-final .wil08-image-frame {
+        aspect-ratio: 16 / 10;
+        max-height: none;
+    }
+
+    .wil08c-final .wil08-project-info {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding-block: 14px;
+    }
+
+    .wil08c-final .wil08-project-info > div {
+        min-width: 0;
+        border: 0;
+        padding: 0;
+    }
+
+    .wil08c-final .wil08-project-info > div + div {
+        border: 0;
+        padding: 0;
+    }
+
+    .wil08c-final .wil08-project-info dd {
+        font-size: 13px;
+    }
+
+    .wil08c-final .wil08-section {
+        padding-block: 26px;
+    }
+
+    .wil08c-final .wil08-section h2 {
+        font-size: 25px;
+        margin-bottom: 16px;
+    }
+
+    .wil08c-overview-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding-block: 18px;
+    }
+
+    .wil08c-section-icon {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .wil08c-overview-row h3 {
+        font-size: 16px;
+    }
+
+    .wil08c-final .wil08-case-prose {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .wil08c-group-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .wil08c-group-desktop {
+        display: none;
+    }
+
+    .wil08c-group-mobile {
+        display: block;
+    }
+
+    .wil08c-group-mobile summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 13px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .wil08c-group-mobile summary > span:nth-child(2) {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .wil08c-group-mobile .wil08c-capability-list {
+        padding: 6px 15px 16px;
+    }
+
+    .wil08c-final .wil08-service-grid,
+    .wil08c-final .wil08-related-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .wil08c-final .wil08-service-link {
+        min-height: 48px;
+    }
+
+    .wil08c-final .wil08-related-card {
+        display: grid;
+        grid-template-columns: minmax(85px, 30%) minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .wil08c-final .wil08-related-card:not(:has(.wil08-related-image)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wil08c-final .wil08-related-image {
+        height: 100%;
+        min-height: 86px;
+        aspect-ratio: 4 / 3;
+    }
+
+    .wil08c-final .wil08-related-copy {
+        padding: 11px;
+        min-height: 86px;
+    }
+
+    .wil08c-final .wil08-related-copy h3 {
+        font-size: 13px;
+    }
+
+    .wil08c-final .wil08-cta-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .wil08c-final .wil08-cta {
+        padding-block: 28px;
+    }
+
+    .wil08c-final .wil08-cta .wil08-primary {
+        width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .wil08c-final .wil08-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wil08c-final .wil08-heading {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .wil08c-final .wil08-project-info {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wil08c-final *,
+    .wil08c-final *::before,
+    .wil08c-final *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
