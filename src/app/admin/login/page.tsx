@@ -6,10 +6,10 @@ import { ArrowRight, ExternalLink, Loader2, LockKeyhole } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 function getAdminRedirectUrl() {
-  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const origin = configuredSiteUrl || window.location.origin;
+  const callback = new URL("/auth/callback", window.location.origin);
+  callback.searchParams.set("next", "/admin/content");
 
-  return `${origin.replace(/\/$/, "")}/auth/callback?next=/admin`;
+  return callback.toString();
 }
 
 export default function AdminLoginPage() {
