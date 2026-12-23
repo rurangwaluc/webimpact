@@ -1,3 +1,4 @@
+import { requireContentOwner as wilRequireSeoOwner } from "@/lib/cms/content-access";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -43,9 +44,12 @@ function parseFaq(value: FormDataEntryValue | null) {
   return cleanFaqList(value);
 }
 
-export default function NewSeoPage() {
+export default async function NewSeoPage() {
+  await wilRequireSeoOwner();
+
   async function createSeoPage(formData: FormData) {
     "use server";
+    await wilRequireSeoOwner();
 
     const title = getText(formData, "title");
     const rawSlug = getText(formData, "slug");

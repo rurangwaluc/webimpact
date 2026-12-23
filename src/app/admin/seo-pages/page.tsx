@@ -1,3 +1,4 @@
+import { requireContentOwner as wilRequireSeoOwner } from "@/lib/cms/content-access";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -56,6 +57,8 @@ function getSeoScore(page: SeoPageRow) {
 }
 
 export default async function SeoPagesAdminPage() {
+  await wilRequireSeoOwner();
+
   const { data, error } = await supabaseAdmin
     .from("seo_pages")
     .select("*")

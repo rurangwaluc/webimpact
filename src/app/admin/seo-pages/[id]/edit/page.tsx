@@ -1,3 +1,4 @@
+import { requireContentOwner as wilRequireSeoOwner } from "@/lib/cms/content-access";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -88,6 +89,8 @@ function getSeoScore(page: {
 }
 
 export default async function EditSeoPage({ params }: PageProps) {
+  await wilRequireSeoOwner();
+
   const { id } = await params;
 
   const { data: page, error } = await supabaseAdmin
@@ -102,6 +105,7 @@ export default async function EditSeoPage({ params }: PageProps) {
 
   async function updateSeoPage(formData: FormData) {
     "use server";
+    await wilRequireSeoOwner();
 
     const title = getText(formData, "title");
     const rawSlug = getText(formData, "slug");
@@ -159,6 +163,7 @@ export default async function EditSeoPage({ params }: PageProps) {
 
   async function deleteSeoPage() {
     "use server";
+    await wilRequireSeoOwner();
 
     const { error: deleteError } = await supabaseAdmin
       .from("seo_pages")
