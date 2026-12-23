@@ -1,0 +1,433 @@
+.wil-cms-shell {
+  --cms-background: #f5f6f8;
+  --cms-surface: #ffffff;
+  --cms-text: #191b20;
+  --cms-muted: #626974;
+  --cms-border: #e1e4e8;
+  --cms-hover: #f1f3f5;
+  --cms-accent: #ff6900;
+  --cms-active: #fff0e4;
+  --cms-sidebar: 224px;
+  --cms-header: 64px;
+
+  min-height: 100dvh;
+  width: 100%;
+  color: var(--cms-text);
+  background: var(--cms-background);
+  color-scheme: light;
+}
+
+.wil-cms-shell.wil-cms-dark {
+  --cms-background: #111214;
+  --cms-surface: #191b1e;
+  --cms-text: #f3f4f6;
+  --cms-muted: #a6adb7;
+  --cms-border: #34373d;
+  --cms-hover: #25282d;
+  --cms-active: #382415;
+
+  color-scheme: dark;
+}
+
+.wil-cms-topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--cms-header);
+  padding: 0 24px;
+  background: var(--cms-surface);
+  border-bottom: 1px solid var(--cms-border);
+}
+
+.wil-cms-topbar-start,
+.wil-cms-topbar-actions,
+.wil-cms-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wil-cms-brand {
+  color: var(--cms-text);
+  font-size: 16px;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.wil-cms-brand img {
+  object-fit: contain;
+  flex: 0 0 32px;
+}
+
+.wil-cms-topbar-actions {
+  flex-shrink: 0;
+}
+
+.wil-cms-view-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  color: var(--cms-muted);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  border: 1px solid var(--cms-border);
+  border-radius: 6px;
+}
+
+.wil-cms-view-site:hover,
+.wil-cms-icon-button:hover {
+  background: var(--cms-hover);
+}
+
+.wil-cms-icon-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cms-text);
+  cursor: pointer;
+}
+
+.wil-cms-menu-button {
+  display: none;
+}
+
+.wil-cms-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 8px;
+  color: #17181b;
+  background: #ff6900;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.wil-cms-body {
+  display: grid;
+  grid-template-columns: var(--cms-sidebar) minmax(0, 1fr);
+  min-height: calc(100dvh - var(--cms-header));
+}
+
+.wil-cms-sidebar {
+  position: sticky;
+  top: var(--cms-header);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(100dvh - var(--cms-header));
+  min-width: 0;
+  padding: 20px 12px 16px;
+  background: var(--cms-surface);
+  border-right: 1px solid var(--cms-border);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.wil-cms-sidebar nav {
+  display: grid;
+  gap: 5px;
+}
+
+.wil-cms-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--cms-muted);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.wil-cms-nav-link svg {
+  flex-shrink: 0;
+}
+
+.wil-cms-nav-link:hover {
+  color: var(--cms-text);
+  background: var(--cms-hover);
+}
+
+.wil-cms-nav-link.is-active {
+  color: var(--cms-text);
+  background: var(--cms-active);
+}
+
+.wil-cms-nav-link.is-active svg {
+  color: var(--cms-accent);
+}
+
+.wil-cms-nav-link.is-active::before {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--cms-accent);
+  content: "";
+}
+
+.wil-cms-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 24px;
+  padding: 16px 4px 0;
+  border-top: 1px solid var(--cms-border);
+}
+
+.wil-cms-account > div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.wil-cms-account strong {
+  font-size: 12px;
+}
+
+.wil-cms-account > div > span {
+  max-width: 100%;
+  font-size: 11px;
+  color: var(--cms-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wil-cms-main {
+  min-width: 0;
+  width: 100%;
+  background: var(--cms-background);
+}
+
+.wil-cms-main > main {
+  min-width: 0;
+  max-width: 100%;
+  min-height: calc(100dvh - var(--cms-header));
+  background-color: transparent !important;
+  color: var(--cms-text);
+}
+
+.wil-cms-main > main h1 {
+  font-size: clamp(25px, 2.4vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.045em;
+}
+
+.wil-cms-main h2,
+.wil-cms-main h3 {
+  letter-spacing: -.025em;
+}
+
+.wil-cms-main input:not([type="checkbox"]):not([type="radio"]),
+.wil-cms-main textarea,
+.wil-cms-main select {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.wil-cms-main img {
+  max-width: 100%;
+}
+
+.wil-cms-main p,
+.wil-cms-main a,
+.wil-cms-main label,
+.wil-cms-main td,
+.wil-cms-main th {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.wil-cms-main table {
+  max-width: 100%;
+}
+
+.wil-cms-main button,
+.wil-cms-main a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wil-cms-shell a:focus-visible,
+.wil-cms-shell button:focus-visible,
+.wil-cms-shell input:focus-visible,
+.wil-cms-shell textarea:focus-visible,
+.wil-cms-shell select:focus-visible {
+  outline: 2px solid var(--cms-accent);
+  outline-offset: 3px;
+}
+
+.wil-cms-backdrop {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .wil-cms-shell {
+    --cms-sidebar: 196px;
+  }
+
+  .wil-cms-topbar {
+    padding: 0 16px;
+  }
+
+  .wil-cms-sidebar {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wil-cms-shell {
+    --cms-header: 58px;
+  }
+
+  .wil-cms-body {
+    display: block;
+  }
+
+  .wil-cms-topbar {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+
+  .wil-cms-topbar-start,
+  .wil-cms-topbar-actions {
+    gap: 5px;
+  }
+
+  .wil-cms-menu-button {
+    display: grid;
+  }
+
+  .wil-cms-brand {
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .wil-cms-brand img {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+
+  .wil-cms-view-site {
+    padding: 8px;
+    border: 0;
+  }
+
+  .wil-cms-view-site span {
+    display: none;
+  }
+
+  .wil-cms-topbar .wil-cms-avatar {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+    font-size: 12px;
+  }
+
+  .wil-cms-sidebar {
+    position: fixed;
+    inset: var(--cms-header) auto 0 0;
+    z-index: 70;
+    width: min(280px, 86vw);
+    height: calc(100dvh - var(--cms-header));
+    padding: 16px 12px;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 220ms ease,
+      visibility 220ms;
+  }
+
+  .wil-cms-sidebar.is-open {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .wil-cms-backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--cms-header) 0 0;
+    z-index: 60;
+    border: 0;
+    background: rgba(0, 0, 0, .48);
+  }
+
+  .wil-cms-main {
+    min-width: 0;
+    width: 100%;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .wil-cms-main > main {
+    min-height: calc(100dvh - var(--cms-header));
+    padding-inline: 14px !important;
+    padding-block: 20px !important;
+  }
+
+  .wil-cms-main > main h1 {
+    font-size: 26px;
+    line-height: 1.16;
+  }
+
+  .wil-cms-main > main h2 {
+    font-size: 18px;
+  }
+
+  .wil-cms-main input,
+  .wil-cms-main textarea,
+  .wil-cms-main select {
+    font-size: 16px;
+  }
+
+  .wil-cms-main button {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .wil-cms-brand {
+    font-size: 12px;
+  }
+
+  .wil-cms-topbar-start,
+  .wil-cms-topbar-actions {
+    gap: 2px;
+  }
+
+  .wil-cms-icon-button {
+    width: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wil-cms-sidebar,
+  .wil-cms-shell *,
+  .wil-cms-shell *::before,
+  .wil-cms-shell *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

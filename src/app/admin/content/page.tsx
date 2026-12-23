@@ -76,8 +76,8 @@ export default async function ContentDashboard() {
       <div className="wil-site-container">
         <header className="wil-cms-header">
           <div>
-            <h1>Website content</h1>
-            <p>Manage projects and articles in one place.</p>
+            <h1>Overview</h1>
+            <p>Manage your portfolio and published insights.</p>
             <small>
               Signed in as {access.email} ·
               {" "}{access.role === "owner" ? "Owner" : "Content editor"}
