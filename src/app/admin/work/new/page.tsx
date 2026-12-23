@@ -118,10 +118,12 @@ export default async function NewWorkProjectPage() {
   await ensureAdmin();
 
   return (
-    <main className="wil-admin-screen min-h-screen bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
+    <div className="wil09d-management wil09e-editor">
+    <main className="wil-admin-screen wil09d-management min-h-screen bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
       <div className="mx-auto max-w-7xl">
         <WorkProjectForm action={createProject} />
       </div>
     </main>
+  </div>
   );
 }

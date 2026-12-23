@@ -98,7 +98,7 @@ export default function NewSeoPage() {
   }
 
   return (
-    <main className="wil-admin-screen min-h-screen bg-[#f6f6f7] px-4 py-6 dark:bg-[#070707] sm:px-6 lg:px-8">
+    <main className="wil-admin-screen wil09d-management wil09e-editor min-h-screen bg-[#f6f6f7] px-4 py-6 dark:bg-[#070707] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <Link
           href="/admin/seo-pages"
@@ -118,9 +118,7 @@ export default function NewSeoPage() {
                 Create search asset
               </div>
 
-              <h1 className="mt-5 max-w-3xl text-[clamp(2.15rem,5.4vw,4rem)] font-semibold leading-[0.95] tracking-[-0.07em] text-black dark:text-white">
-                New programmatic SEO page built to attract serious buyers.
-              </h1>
+              <h1 className="mt-5 max-w-3xl text-[clamp(2.15rem,5.4vw,4rem)] font-semibold leading-[0.95] tracking-[-0.07em] text-black dark:text-white">Create SEO page</h1>
 
               <p className="mt-5 max-w-2xl text-[15px] leading-7 text-black/60 dark:text-white/60">
                 Build pages around real buying intent: the service, location,

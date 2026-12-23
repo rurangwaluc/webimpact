@@ -10,6 +10,9 @@ import {
   BriefcaseBusiness,
   FileText,
   LayoutDashboard,
+  LogOut,
+  Search,
+  MessageSquare,
   Menu,
   Moon,
   Settings,
@@ -40,6 +43,7 @@ export default function PremiumWorkspace({
       (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
 
     setDark(preferred);
+    document.documentElement.classList.toggle("dark", preferred);
   }, []);
 
   useEffect(() => {
@@ -77,6 +81,14 @@ export default function PremiumWorkspace({
           label: "Administration",
           href: "/admin",
           icon: Settings,
+        }, {
+          label: "SEO pages",
+          href: "/admin/seo-pages",
+          icon: Search,
+        }, {
+          label: "Comments",
+          href: "/admin/blog/comments",
+          icon: MessageSquare,
         }]
       : []),
   ];
@@ -84,6 +96,10 @@ export default function PremiumWorkspace({
   function isActive(href: string) {
     if (href === "/admin") {
       return pathname === href;
+    }
+
+    if (href === "/admin/blog" && pathname.startsWith("/admin/blog/comments")) {
+      return false;
     }
 
     return pathname === href || pathname.startsWith(href + "/");
@@ -98,12 +114,13 @@ export default function PremiumWorkspace({
         next ? "dark" : "light"
       );
 
+      document.documentElement.classList.toggle("dark", next);
       return next;
     });
   }
 
   return (
-    <div className={`wil-cms-shell ${dark ? "dark wil-cms-dark" : ""}`}>
+    <div className={`wil-cms-shell wil-admin-workspace ${dark ? "dark wil-cms-dark" : "wil-cms-light"}`}>
       <header className="wil-cms-topbar">
         <div className="wil-cms-topbar-start">
           <button
@@ -133,7 +150,7 @@ export default function PremiumWorkspace({
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="wil-cms-view-site"
+            className="wil-cms-view-site" aria-label="View website"
           >
             <span>View website</span>
             <ArrowUpRight size={15} />
@@ -190,6 +207,13 @@ export default function PremiumWorkspace({
             </nav>
           </div>
 
+          <div className="wil-cms-account-area">
+          <form action="/api/admin/signout" method="post">
+            <button type="submit" className="wil-cms-nav-link wil-cms-signout">
+              <LogOut size={19} strokeWidth={1.8} />
+              <span>Sign out</span>
+            </button>
+          </form>
           <div className="wil-cms-account">
             <span className="wil-cms-avatar">
               {email.charAt(0).toUpperCase()}
@@ -198,6 +222,7 @@ export default function PremiumWorkspace({
               <strong>{role === "owner" ? "Owner" : "Content editor"}</strong>
               <span title={email}>{email}</span>
             </div>
+          </div>
           </div>
         </aside>
 

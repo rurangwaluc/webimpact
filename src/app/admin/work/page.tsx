@@ -145,7 +145,7 @@ export default async function AdminWorkPage({
   ]);
 
   return (
-    <main className="wil-admin-screen min-h-screen bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
+    <main className="wil-admin-screen wil09d-management wil09e-listing min-h-screen bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
       <div className="mx-auto max-w-7xl">
         <div className="relative overflow-hidden rounded-lg border border-black/10 bg-[#f7f7f7] shadow-sm shadow-black/[0.06] dark:border-white/10 dark:bg-[#111111]">
           <div className="pointer-events-none absolute right-[-140px] top-[-140px] h-96 w-96 rounded-full bg-[#ff6900]/20 blur-3xl" />
@@ -166,9 +166,7 @@ export default async function AdminWorkPage({
                   Work manager
                 </p>
 
-                <h1 className="mt-4 max-w-4xl text-[clamp(2.15rem,5.5vw,4.35rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-black dark:text-white">
-                  Control the projects that prove you can build serious systems.
-                </h1>
+                <h1 className="mt-4 max-w-4xl text-[clamp(2.15rem,5.5vw,4.35rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-black dark:text-white">Projects</h1>
 
                 <p className="mt-5 max-w-2xl text-[15px] leading-7 text-black/62 dark:text-white/62 sm:text-base">
                   Add, review, edit, publish, and feature case studies. The best
@@ -179,7 +177,7 @@ export default async function AdminWorkPage({
 
               <Link
                 href="/admin/work/new"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ff6900] px-6 py-4 text-sm font-black text-white shadow-lg shadow-[#ff6900]/25 transition hover:-translate-y-0.5 hover:bg-[#e85e00]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ff6900] px-6 py-4 text-sm font-black text-white  shadow-[#ff6900]/25 transition  hover:bg-[#e85e00]"
               >
                 Add new project
                 <FilePlus2 className="h-4 w-4" />
@@ -290,7 +288,7 @@ export default async function AdminWorkPage({
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-black px-6 py-3.5 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-[#ff6900] dark:bg-white dark:text-black dark:hover:bg-[#ff6900] dark:hover:text-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-black px-6 py-3.5 text-sm font-black text-white transition  hover:bg-[#ff6900] dark:bg-white dark:text-black dark:hover:bg-[#ff6900] dark:hover:text-white"
                 >
                   Apply
                   <ArrowRight className="h-4 w-4" />
@@ -317,7 +315,7 @@ export default async function AdminWorkPage({
 
                   <Link
                     href="/admin/work/new"
-                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#ff6900] px-6 py-4 text-sm font-black text-white shadow-lg shadow-[#ff6900]/25 transition hover:-translate-y-0.5 hover:bg-[#e85e00]"
+                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#ff6900] px-6 py-4 text-sm font-black text-white  shadow-[#ff6900]/25 transition  hover:bg-[#e85e00]"
                   >
                     Add first project
                     <FilePlus2 className="h-4 w-4" />
@@ -328,7 +326,7 @@ export default async function AdminWorkPage({
                   {projects.map((project) => (
                     <article
                       key={project.id}
-                      className="group overflow-hidden rounded-lg border border-black/10 bg-white shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-sm hover:shadow-black/[0.08] dark:border-white/10 dark:bg-[#070707]"
+                      className="group overflow-hidden rounded-lg border border-black/10 bg-white shadow-sm transition duration-500  hover:shadow-sm hover:shadow-black/[0.08] dark:border-white/10 dark:bg-[#070707]"
                     >
                       <div className="grid gap-0 lg:grid-cols-[1fr_auto]">
                         <div className="p-5 sm:p-6">
@@ -389,7 +387,7 @@ export default async function AdminWorkPage({
                           <div className="grid gap-2">
                             <Link
                               href={`/admin/work/${project.id}/edit`}
-                              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ff6900] px-5 py-3 text-sm font-black text-white shadow-lg shadow-[#ff6900]/20 transition hover:-translate-y-0.5 hover:bg-[#e85e00]"
+                              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ff6900] px-5 py-3 text-sm font-black text-white  shadow-[#ff6900]/20 transition  hover:bg-[#e85e00]"
                             >
                               Edit project
                               <Pencil className="h-4 w-4" />

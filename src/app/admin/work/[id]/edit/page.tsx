@@ -297,7 +297,7 @@ export default async function EditWorkProjectPage({ params }: PageProps) {
   }
 
   return (
-    <main className="wil-admin-screen min-h-screen bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
+    <main className="wil-admin-screen wil09d-management wil09e-editor min-h-screen bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
       <div className="mx-auto max-w-7xl">
         <form
           action={updateProject}
@@ -318,9 +318,7 @@ export default async function EditWorkProjectPage({ params }: PageProps) {
               Edit project
             </p>
 
-            <h1 className="mt-4 max-w-4xl text-[clamp(2.15rem,5.5vw,4.35rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-black dark:text-white">
-              Improve the proof before serious buyers see it.
-            </h1>
+            <h1 className="mt-4 max-w-4xl text-[clamp(2.15rem,5.5vw,4.35rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-black dark:text-white">Edit project</h1>
 
             <p className="mt-5 max-w-2xl text-[15px] leading-7 text-black/62 dark:text-white/62">
               Keep the card simple, but make the case study strong: clear

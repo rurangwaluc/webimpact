@@ -177,7 +177,7 @@ export default async function EditSeoPage({ params }: PageProps) {
   const score = getSeoScore(page);
 
   return (
-    <main className="wil-admin-screen min-h-screen bg-[#f6f6f7] px-4 py-6 dark:bg-[#070707] sm:px-6 lg:px-8">
+    <main className="wil-admin-screen wil09d-management wil09e-editor min-h-screen bg-[#f6f6f7] px-4 py-6 dark:bg-[#070707] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link
@@ -210,9 +210,7 @@ export default async function EditSeoPage({ params }: PageProps) {
                     Edit search asset
                   </div>
 
-                  <h1 className="mt-5 max-w-3xl text-[clamp(2rem,5vw,3.65rem)] font-semibold leading-[0.96] tracking-[-0.07em] text-black dark:text-white">
-                    {page.title}
-                  </h1>
+                  <h1 className="mt-5 max-w-3xl text-[clamp(2rem,5vw,3.65rem)] font-semibold leading-[0.96] tracking-[-0.07em] text-black dark:text-white">Edit SEO page</h1>
 
                   <p className="mt-4 text-sm font-semibold text-black/50 dark:text-white/50">
                     /{page.slug}

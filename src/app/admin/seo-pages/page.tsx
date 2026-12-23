@@ -104,9 +104,9 @@ export default async function SeoPagesAdminPage() {
   ];
 
   return (
-    <main className="wil-admin-screen min-h-screen bg-[#f6f6f7] px-4 py-6 dark:bg-[#070707] sm:px-6 lg:px-8">
+    <main className="wil-admin-screen wil09d-management wil09e-listing min-h-screen bg-[#f6f6f7] px-4 py-6 dark:bg-[#070707] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-black/10 bg-white shadow-2xl shadow-black/[0.06] dark:border-white/10 dark:bg-[#111111]">
+        <div className="relative overflow-hidden rounded-[2.5rem] border border-black/10 bg-white  shadow-black/[0.06] dark:border-white/10 dark:bg-[#111111]">
           <div className="pointer-events-none absolute right-[-180px] top-[-180px] h-[28rem] w-[28rem] rounded-full bg-[#fd5b38]/20 blur-3xl" />
           <div className="pointer-events-none absolute bottom-[-220px] left-[-160px] h-[32rem] w-[32rem] rounded-full bg-black/[0.04] blur-3xl dark:bg-white/[0.07]" />
 
@@ -118,10 +118,7 @@ export default async function SeoPagesAdminPage() {
                   Programmatic SEO engine
                 </div>
 
-                <h1 className="mt-5 max-w-4xl text-[clamp(2.25rem,5.6vw,4.4rem)] font-semibold leading-[0.94] tracking-[-0.07em] text-black dark:text-white">
-                  Build search pages that turn buyer intent into qualified
-                  project conversations.
-                </h1>
+                <h1 className="mt-5 max-w-4xl text-[clamp(2.25rem,5.6vw,4.4rem)] font-semibold leading-[0.94] tracking-[-0.07em] text-black dark:text-white">SEO pages</h1>
 
                 <p className="mt-6 max-w-2xl text-[15px] leading-7 text-black/60 dark:text-white/60 sm:text-base">
                   Create focused landing pages for services, industries, cities,
@@ -132,7 +129,7 @@ export default async function SeoPagesAdminPage() {
 
               <Link
                 href="/admin/seo-pages/new"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fd5b38] px-5 py-3 text-sm font-black text-white shadow-lg shadow-[#fd5b38]/25 transition hover:-translate-y-0.5 hover:bg-[#e84a2b]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fd5b38] px-5 py-3 text-sm font-black text-white  shadow-[#fd5b38]/25 transition  hover:bg-[#e84a2b]"
               >
                 <Plus className="h-4 w-4" />
                 Create SEO page
@@ -150,7 +147,7 @@ export default async function SeoPagesAdminPage() {
                   className="rounded-[1.75rem] border border-black/10 bg-black/[0.025] p-5 dark:border-white/10 dark:bg-white/[0.035]"
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#fd5b38] text-white shadow-lg shadow-[#fd5b38]/20">
+                    <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#fd5b38] text-white  shadow-[#fd5b38]/20">
                       <Icon className="h-5 w-5" />
                     </div>
 
@@ -192,7 +189,7 @@ export default async function SeoPagesAdminPage() {
           <div className="relative p-4 sm:p-6">
             {pages.length === 0 ? (
               <div className="flex flex-col items-center justify-center rounded-[2rem] border border-dashed border-black/15 bg-black/[0.02] px-6 py-16 text-center dark:border-white/15 dark:bg-white/[0.03]">
-                <div className="grid h-16 w-16 place-items-center rounded-3xl bg-[#fd5b38] text-white shadow-lg shadow-[#fd5b38]/20">
+                <div className="grid h-16 w-16 place-items-center rounded-3xl bg-[#fd5b38] text-white  shadow-[#fd5b38]/20">
                   <FileText className="h-7 w-7" />
                 </div>
 
@@ -207,7 +204,7 @@ export default async function SeoPagesAdminPage() {
 
                 <Link
                   href="/admin/seo-pages/new"
-                  className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[#fd5b38] px-5 py-3 text-sm font-black text-white shadow-lg shadow-[#fd5b38]/20 transition hover:-translate-y-0.5 hover:bg-[#e84a2b]"
+                  className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[#fd5b38] px-5 py-3 text-sm font-black text-white  shadow-[#fd5b38]/20 transition  hover:bg-[#e84a2b]"
                 >
                   Create first page
                   <ArrowRight className="h-4 w-4" />
@@ -222,7 +219,7 @@ export default async function SeoPagesAdminPage() {
                   return (
                     <article
                       key={page.id}
-                      className="group relative overflow-hidden rounded-[2rem] border border-black/10 bg-[#fafafa] transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/[0.06] dark:border-white/10 dark:bg-[#0b0b0b]"
+                      className="group relative overflow-hidden rounded-[2rem] border border-black/10 bg-[#fafafa] transition duration-300  hover: hover:shadow-black/[0.06] dark:border-white/10 dark:bg-[#0b0b0b]"
                     >
                       <div className="pointer-events-none absolute right-[-120px] top-[-120px] h-72 w-72 rounded-full bg-[#fd5b38]/0 blur-3xl transition duration-500 group-hover:bg-[#fd5b38]/15" />
 
@@ -300,7 +297,7 @@ export default async function SeoPagesAdminPage() {
 
                           <Link
                             href={`/admin/seo-pages/${page.id}/edit`}
-                            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fd5b38] px-5 py-3 text-sm font-black text-white shadow-lg shadow-[#fd5b38]/20 transition hover:-translate-y-0.5 hover:bg-[#e84a2b]"
+                            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fd5b38] px-5 py-3 text-sm font-black text-white  shadow-[#fd5b38]/20 transition  hover:bg-[#e84a2b]"
                           >
                             Edit page
                             <ArrowRight className="h-4 w-4" />

@@ -345,7 +345,7 @@ export default async function EditBlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <main className="wil-admin-screen min-h-screen overflow-x-hidden bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
+    <main className="wil-admin-screen wil09d-management wil09e-editor min-h-screen overflow-x-hidden bg-white px-4 py-8 dark:bg-[#070707] sm:px-6 lg:px-8 lg:py-10">
       <div className="mx-auto max-w-7xl">
         <form
           action={updateBlogPost}
@@ -366,9 +366,7 @@ export default async function EditBlogPostPage({ params }: PageProps) {
               Edit blog post
             </p>
 
-            <h1 className="mt-4 max-w-4xl text-[clamp(2.15rem,5.5vw,4.35rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-black dark:text-white">
-              Improve the article before search traffic sees it.
-            </h1>
+            <h1 className="mt-4 max-w-4xl text-[clamp(2.15rem,5.5vw,4.35rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-black dark:text-white">Edit article</h1>
 
             <p className="mt-5 max-w-2xl text-[15px] leading-7 text-black/62 dark:text-white/62">
               Keep every post useful, specific, and connected to a buyer problem.

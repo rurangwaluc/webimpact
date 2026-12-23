@@ -1,167 +1,211 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  ArrowUpRight,
   ArrowRight,
   BriefcaseBusiness,
   BookOpen,
+  CircleCheck,
+  Clock3,
   Plus,
-  LogOut,
-  Settings,
 } from "lucide-react";
 import { requireContentAccess } from "@/lib/cms/content-access";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Content dashboard",
-  robots: {
-    index: false,
-    follow: false,
-  },
+  title: "Content overview",
+  robots: { index: false, follow: false },
 };
 
-async function signOut() {
-  "use server";
-
-  const client = await createSupabaseServerClient();
-  await client.auth.signOut();
-
-  redirect("/admin/login");
-}
-
 export default async function ContentDashboard() {
-  const access = await requireContentAccess();
+  await requireContentAccess();
 
-  const [projects, articles] = await Promise.all([
-    supabaseAdmin
-      .from("work_projects")
-      .select("id, title, status, updated_at")
-      .order("updated_at", { ascending: false })
-      .limit(5),
-    supabaseAdmin
-      .from("blog_posts")
-      .select("id, title, status, updated_at")
-      .order("updated_at", { ascending: false })
-      .limit(5),
+  const [
+    projects,
+    articles,
+    projectTotal,
+    articleTotal,
+    projectPublished,
+    articlePublished,
+    projectDrafts,
+    articleDrafts,
+  ] = await Promise.all([
+    supabaseAdmin.from("work_projects")
+      .select("id,title,status,updated_at,cover_image_url")
+      .order("updated_at", { ascending: false }).limit(5),
+
+    supabaseAdmin.from("blog_posts")
+      .select("id,title,status,updated_at,cover_image_url")
+      .order("updated_at", { ascending: false }).limit(5),
+
+    supabaseAdmin.from("work_projects")
+      .select("id", { count: "exact", head: true }),
+
+    supabaseAdmin.from("blog_posts")
+      .select("id", { count: "exact", head: true }),
+
+    supabaseAdmin.from("work_projects")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "published"),
+
+    supabaseAdmin.from("blog_posts")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "published"),
+
+    supabaseAdmin.from("work_projects")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "draft"),
+
+    supabaseAdmin.from("blog_posts")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "draft"),
   ]);
 
-  const groups = [
+  const stats = [
     {
       title: "Projects",
-      description: "Add completed work, screenshots and project case studies.",
+      value: projectTotal.error ? null : projectTotal.count,
       icon: BriefcaseBusiness,
       href: "/admin/work",
-      create: "/admin/work/new",
-      action: "Add project",
-      items: projects.data || [],
-      error: projects.error,
     },
     {
       title: "Articles",
-      description: "Write, edit and publish useful business technology insights.",
+      value: articleTotal.error ? null : articleTotal.count,
       icon: BookOpen,
       href: "/admin/blog",
-      create: "/admin/blog/new",
-      action: "Write article",
-      items: articles.data || [],
+    },
+    {
+      title: "Published",
+      value: projectPublished.error || articlePublished.error
+        ? null
+        : (projectPublished.count ?? 0) + (articlePublished.count ?? 0),
+      icon: CircleCheck,
+      href: null,
+    },
+    {
+      title: "Drafts",
+      value: projectDrafts.error || articleDrafts.error
+        ? null
+        : (projectDrafts.count ?? 0) + (articleDrafts.count ?? 0),
+      icon: Clock3,
+      href: null,
+    },
+  ];
+
+  const groups = [
+    {
+      title: "Recent projects",
+      icon: BriefcaseBusiness,
+      href: "/admin/work",
+      items: projects.data ?? [],
+      error: projects.error,
+    },
+    {
+      title: "Recent articles",
+      icon: BookOpen,
+      href: "/admin/blog",
+      items: articles.data ?? [],
       error: articles.error,
     },
   ];
 
+  const formatDate = (value: string | null) =>
+    value
+      ? new Intl.DateTimeFormat("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        }).format(new Date(value))
+      : "";
+
   return (
-    <main className="wil-cms">
-      <div className="wil-site-container">
-        <header className="wil-cms-header">
-          <div>
-            <h1>Overview</h1>
-            <p>Manage your portfolio and published insights.</p>
-            <small>
-              Signed in as {access.email} ·
-              {" "}{access.role === "owner" ? "Owner" : "Content editor"}
-            </small>
-          </div>
-
-          <div className="wil-cms-header-actions">
-            {access.role === "owner" && (
-              <Link href="/admin" className="wil-cms-secondary">
-                <Settings size={17} aria-hidden="true" />
-                Administration
-              </Link>
-            )}
-
-            <form action={signOut}>
-              <button className="wil-cms-secondary" type="submit">
-                <LogOut size={17} aria-hidden="true" />
-                Sign out
-              </button>
-            </form>
-          </div>
-        </header>
-
-        <div className="wil-cms-grid">
-          {groups.map(({ icon: Icon, ...group }) => (
-            <section className="wil-cms-panel" key={group.title}>
-              <div className="wil-cms-panel-heading">
-                <Icon size={24} aria-hidden="true" />
-                <div>
-                  <h2>{group.title}</h2>
-                  <p>{group.description}</p>
-                </div>
-              </div>
-
-              <Link href={group.create} className="wil-cms-primary">
-                <Plus size={18} aria-hidden="true" />
-                {group.action}
-              </Link>
-
-              <h3>Recently updated</h3>
-
-              {group.error ? (
-                <p role="alert">
-                  Unable to load content. Please try again.
-                </p>
-              ) : group.items.length ? (
-                <ul className="wil-cms-items">
-                  {group.items.map(item => (
-                    <li key={item.id}>
-                      <Link href={`${group.href}/${item.id}/edit`}>
-                        <span>
-                          <strong>{item.title}</strong>
-                          <small>
-                            {item.status === "published"
-                              ? "Published"
-                              : "Draft"}
-                          </small>
-                        </span>
-                        <ArrowRight size={17} aria-hidden="true" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p>No content added yet.</p>
-              )}
-
-              <Link href={group.href} className="wil-cms-view-all">
-                Manage all {group.title.toLowerCase()}
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </section>
-          ))}
+    <main className="wil09d-overview">
+      <header className="wil09d-page-heading">
+        <div>
+          <h1>Overview</h1>
+          <p>Manage your website content.</p>
         </div>
+        <div className="wil09d-actions">
+          <Link href="/admin/blog/new" className="wil09d-button">
+            <Plus size={17} /> Write article
+          </Link>
+          <Link href="/admin/work/new" className="wil09d-button is-primary">
+            <Plus size={17} /> Add project
+          </Link>
+        </div>
+      </header>
 
-        <section className="wil-cms-guide">
-          <h2>Before publishing</h2>
-          <ul>
-            <li>Use a clear title and an accurate description.</li>
-            <li>Upload images you have permission to publish.</li>
-            <li>Save unfinished content as a draft.</li>
-            <li>Publish only after checking the information and images.</li>
-          </ul>
-        </section>
+      <div className="wil09d-stats">
+        {stats.map(({ icon: Icon, ...stat }) => (
+          <section className="wil09d-stat" key={stat.title}>
+            <div className="wil09d-stat-heading">
+              <span>{stat.title}</span>
+              <Icon size={20} aria-hidden="true" />
+            </div>
+            {stat.href ? (
+              <Link className="wil09d-stat-value" href={stat.href}>
+                {stat.value ?? "—"}
+                <ArrowUpRight size={16} />
+              </Link>
+            ) : (
+              <strong className="wil09d-stat-value">
+                {stat.value ?? "—"}
+              </strong>
+            )}
+            {stat.value === null && (
+              <small role="status">Unavailable</small>
+            )}
+          </section>
+        ))}
+      </div>
+
+      <div className="wil09d-recent">
+        {groups.map(({ icon: Icon, ...group }) => (
+          <section key={group.title} className="wil09d-panel">
+            <header className="wil09d-panel-heading">
+              <h2><Icon size={20} /> {group.title}</h2>
+              <Link href={group.href}>View all <ArrowRight size={16} /></Link>
+            </header>
+
+            {group.error ? (
+              <p className="wil09d-empty" role="alert">Unable to load content.</p>
+            ) : group.items.length === 0 ? (
+              <p className="wil09d-empty">No content yet.</p>
+            ) : (
+              <ul className="wil09d-items">
+                {group.items.map(item => (
+                  <li key={item.id}>
+                    <Link href={`${group.href}/${item.id}/edit`}>
+                      <div className="wil09d-thumbnail">
+                        {item.cover_image_url ? (
+                          <img
+                            src={item.cover_image_url}
+                            alt=""
+                            loading="lazy"
+                            width={72}
+                            height={54}
+                          />
+                        ) : <Icon size={22} />}
+                      </div>
+                      <div className="wil09d-item-details">
+                        <strong>{item.title}</strong>
+                        <div className="wil09d-meta">
+                          <span className={`wil09d-status ${item.status === "published" ? "is-published" : ""}`}>
+                            {item.status === "published" ? "Published" : item.status === "draft" ? "Draft" : item.status}
+                          </span>
+                          <span>{formatDate(item.updated_at)}</span>
+                        </div>
+                      </div>
+                      <ArrowRight className="wil09d-item-arrow" size={17} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
       </div>
     </main>
   );

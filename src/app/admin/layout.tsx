@@ -5,6 +5,8 @@ import { getContentAccess } from "@/lib/cms/content-access";
 import "./workspace.css";
 import "./premium-workspace.css";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   robots: {
     index: false,
@@ -22,7 +24,7 @@ export default async function AdminLayout({
   // Existing authentication and route-specific permission checks remain
   // enforced by the original pages and server actions.
   if (!access) {
-    return <>{children}</>;
+    return <div className="wil-admin-workspace">{children}</div>;
   }
 
   return (
