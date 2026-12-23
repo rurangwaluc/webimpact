@@ -13,7 +13,7 @@ export function WebsiteLandingPage({
   group,
   related,
 }: Props) {
-  const base = "https://www.webimpactlab.com";
+  const base = "https://webimpact-peach.vercel.app";
   const url = `${base}/${group}/${page.slug}`;
   const label = group === "industries" ? "Industries" : "Locations";
 

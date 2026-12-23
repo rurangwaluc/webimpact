@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "About | WebImpact Lab",
     description:
       "Learn how WebImpact Lab helps businesses plan, build and improve technology around their operational needs and growth goals.",
-    url: "https://www.webimpactlab.com/about",
+    url: "https://webimpact-peach.vercel.app/about",
     type: "website",
   },
 };
@@ -69,7 +69,7 @@ export default async function Page() {
         "@context": "https://schema.org",
         "@type": "AboutPage",
         name: "About WebImpact Lab",
-        url: "https://www.webimpactlab.com/about",
+        url: "https://webimpact-peach.vercel.app/about",
         mainEntity: {
           "@type": "Organization",
           name: "WebImpact Lab",

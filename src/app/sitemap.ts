@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 export const revalidate = 3600;
 
 const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.webimpactlab.com"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://webimpact-peach.vercel.app"
 ).replace(/\/+$/, "");
 
 function absoluteUrl(path: string): string {

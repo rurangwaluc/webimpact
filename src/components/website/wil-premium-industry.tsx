@@ -114,7 +114,7 @@ export async function WilPremiumIndustry({
           name: `${industry.title} technology solutions`,
           description: industry.description,
           serviceType: `${industry.title} digital solutions`,
-          url: `https://www.webimpactlab.com/industries/${industry.slug}`,
+          url: `https://webimpact-peach.vercel.app/industries/${industry.slug}`,
           areaServed: {
             "@type": "Country",
             name: "Rwanda",

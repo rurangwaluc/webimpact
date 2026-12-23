@@ -37,7 +37,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${industry.title} Solutions | WebImpact Lab`,
       description: industry.seoDescription,
-      url: `https://www.webimpactlab.com/industries/${industry.slug}`,
+      url: `https://webimpact-peach.vercel.app/industries/${industry.slug}`,
       type: "website",
     },
   };

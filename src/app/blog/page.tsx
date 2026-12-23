@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: "Insights | WebImpact Lab",
     description:
       "Practical articles about software, websites, dashboards, business systems, automation, and SaaS development.",
-    url: "https://www.webimpactlab.com/blog",
+    url: "https://webimpact-peach.vercel.app/blog",
     type: "website",
   },
 };
@@ -44,7 +44,7 @@ export default async function BlogPage() {
           "@context": "https://schema.org",
           "@type": "Blog",
           name: "WebImpact Lab Insights",
-          url: "https://www.webimpactlab.com/blog",
+          url: "https://webimpact-peach.vercel.app/blog",
           description:
             "Software, web development, business systems, automation, dashboards, and SaaS insights for businesses.",
         }}

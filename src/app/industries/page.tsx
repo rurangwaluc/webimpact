@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Industries We Serve | WebImpact Lab",
     description:
       "Technology solutions built around the operations and challenges of your industry.",
-    url: "https://www.webimpactlab.com/industries",
+    url: "https://webimpact-peach.vercel.app/industries",
     type: "website",
   },
 };
@@ -33,7 +33,7 @@ export default function Page() {
             "@type": "ListItem",
             position: index + 1,
             name: industry.title,
-            url: `https://www.webimpactlab.com/industries/${industry.slug}`,
+            url: `https://webimpact-peach.vercel.app/industries/${industry.slug}`,
           })),
         }}
       />

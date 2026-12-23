@@ -20,7 +20,7 @@ type Props = {
   params: Promise<{ location: string }>;
 };
 
-const siteUrl = "https://www.webimpactlab.com";
+const siteUrl = "https://webimpact-peach.vercel.app";
 
 export function generateStaticParams() {
   return Object.keys(locationContent).map(location => ({ location }));

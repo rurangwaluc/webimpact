@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Work & Case Studies | WebImpact Lab",
     description:
       "Real websites, SaaS platforms, dashboards, and business systems built for serious businesses.",
-    url: "https://www.webimpactlab.com/work",
+    url: "https://webimpact-peach.vercel.app/work",
     type: "website",
   },
 };

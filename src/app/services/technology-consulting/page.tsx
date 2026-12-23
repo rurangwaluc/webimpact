@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${service.title} | WebImpact Lab`,
     description: service.seoDescription,
-    url: `https://www.webimpactlab.com/services/${service.slug}`,
+    url: `https://webimpact-peach.vercel.app/services/${service.slug}`,
     type: "website",
   },
 };

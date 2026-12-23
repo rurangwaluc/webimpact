@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: "Contact WebImpact Lab | Technology Consultancy in Rwanda",
     description:
       "Tell us about your business needs and explore the right technology approach with WebImpact Lab.",
-    url: "https://www.webimpactlab.com/contact",
+    url: "https://webimpact-peach.vercel.app/contact",
     type: "website",
   },
 };
@@ -81,11 +81,11 @@ export default function ContactPage() {
           "@context": "https://schema.org",
           "@type": "ContactPage",
           name: "Contact WebImpact Lab",
-          url: "https://www.webimpactlab.com/contact",
+          url: "https://webimpact-peach.vercel.app/contact",
           mainEntity: {
             "@type": "Organization",
             name: "WebImpact Lab",
-            url: "https://www.webimpactlab.com",
+            url: "https://webimpact-peach.vercel.app",
             email: "hello@webimpactlab.com",
             address: {
               "@type": "PostalAddress",

@@ -90,7 +90,7 @@ export async function WilPremiumService({
           "@type": "Service",
           name: service.title,
           description: service.description,
-          url: "https://www.webimpactlab.com/services/" + service.slug,
+          url: "https://webimpact-peach.vercel.app/services/" + service.slug,
           areaServed: {
             "@type": "Country",
             name: "Rwanda",

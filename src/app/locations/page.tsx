@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "Locations | WebImpact Lab",
     description:
       "Based in Kigali, working with businesses across Rwanda.",
-    url: "https://www.webimpactlab.com/locations",
+    url: "https://webimpact-peach.vercel.app/locations",
     type: "website",
   },
 };
@@ -27,7 +27,7 @@ export default function LocationsPage() {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         name: "WebImpact Lab service locations",
-        url: "https://www.webimpactlab.com/locations",
+        url: "https://webimpact-peach.vercel.app/locations",
         mainEntity: {
           "@type": "ItemList",
           itemListElement: Object.entries(locationContent).map(
@@ -35,7 +35,7 @@ export default function LocationsPage() {
               "@type": "ListItem",
               position: index + 1,
               name: location.name,
-              url: `https://www.webimpactlab.com/locations/${slug}`,
+              url: `https://webimpact-peach.vercel.app/locations/${slug}`,
             })
           ),
         },

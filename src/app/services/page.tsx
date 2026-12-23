@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Software Development Services in Rwanda | WebImpact Lab",
     description:
       "Websites, custom software, dashboards, SaaS platforms, and automation for businesses that need trust, control, visibility, and growth.",
-    url: "https://www.webimpactlab.com/services",
+    url: "https://webimpact-peach.vercel.app/services",
     type: "website",
   },
 };
@@ -74,7 +74,7 @@ export default function Page() {
             "@type": "ListItem",
             position: index + 1,
             name: solution.title,
-            url: "https://www.webimpactlab.com" + solution.href,
+            url: "https://webimpact-peach.vercel.app" + solution.href,
           })),
         }}
       />

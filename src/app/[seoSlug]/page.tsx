@@ -130,7 +130,7 @@ export async function generateMetadata({
     openGraph: {
       title: page.meta_title,
       description: page.meta_description,
-      url: `https://www.webimpactlab.com/${page.slug}`,
+      url: `https://webimpact-peach.vercel.app/${page.slug}`,
       type: "website",
       siteName: "WebImpact Lab",
     },
@@ -166,12 +166,12 @@ export default async function SeoLandingPage({ params }: PageProps) {
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: page.title,
-          url: `https://www.webimpactlab.com/${page.slug}`,
+          url: `https://webimpact-peach.vercel.app/${page.slug}`,
           description: page.meta_description,
           publisher: {
             "@type": "Organization",
             name: "WebImpact Lab",
-            url: "https://www.webimpactlab.com",
+            url: "https://webimpact-peach.vercel.app",
           },
         }}
       />

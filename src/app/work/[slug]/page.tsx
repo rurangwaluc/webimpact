@@ -20,7 +20,7 @@ type PageProps = {
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://www.webimpactlab.com"
+  "https://webimpact-peach.vercel.app"
 ).replace(/\/+$/, "");
 
 export async function generateStaticParams() {
@@ -173,7 +173,7 @@ export async function generateMetadata(
       openGraph: {
         title: `${study.title} | WebImpact Lab`,
         description: study.introduction,
-        url: `https://www.webimpactlab.com/work/${study.slug}`,
+        url: `https://webimpact-peach.vercel.app/work/${study.slug}`,
         type: "website" as const,
       },
     };
