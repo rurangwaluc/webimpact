@@ -32,8 +32,8 @@ const contactOptions = [
   {
     icon: Mail,
     title: "Email",
-    text: "hello@webimpactlab.com",
-    href: "mailto:hello@webimpactlab.com",
+    text: "webimpactlab@gmail.com",
+    href: "mailto:webimpactlab@gmail.com",
     external: false,
   },
   {
@@ -86,7 +86,7 @@ export default function ContactPage() {
             "@type": "Organization",
             name: "WebImpact Lab",
             url: "https://webimpact-peach.vercel.app",
-            email: "hello@webimpactlab.com",
+            email: "webimpactlab@gmail.com",
             address: {
               "@type": "PostalAddress",
               addressLocality: "Kigali",
